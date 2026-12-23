@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F2EBDD">
+<title>．成大．</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   色票：這裡改配色！！（上面淺色、下面深色）
+   ========================================================= */
+
+:root{
+  --bg:#F2EBDD; 
+  --surface:#FBF7EE; 
+  --surface-2:#EFE6D3; 
+  --field:#FFFFFF;
+  --ink:#3E3A34; 
+  --muted:#857B6C; 
+  --red:#C8453B; 
+  --on-red:#FFFFFF;
+  --solid:#3E3A34; 
+  --on-solid:#FFFFFF;          /* 深色按鈕 */
+  --p1:#E8DCC0; 
+  --p2:#E6C2AE; 
+  --p3:#C9CDB8;
+  --course:#F5ECDF; 
+  --course-bar:#E8834A; 
+  --course-teal:#5CC8D0; 
+  --shade:#F6F2EA;
+  --line:rgba(62,58,52,.15); 
+  --dim:rgba(62,58,52,.45);
+  --radius:8px; 
+  --font:'Noto Serif TC',serif; 
+  --num:'Poppins',sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#1C1915; 
+  --surface:#26221D; 
+  --surface-2:#312C25; 
+  --field:#1C1915;
+  --ink:#EDE6D8; 
+  --muted:#A99F8F; 
+  --red:#E0655B; 
+  --on-red:#FFFFFF;
+  --solid:#EDE6D8; 
+  --on-solid:#1C1915;
+  --p1:#4A4130; 
+  --p2:#5C4237; 
+  --p3:#3D4636;
+  --course:#2E2923; 
+  --course-bar:#E8834A; 
+  --course-teal:#4FB8C0; 
+  --shade:#221F1A;
+  --line:rgba(237,230,216,.14); 
+  --dim:rgba(0,0,0,.6);
+}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0
+}
+html,body{
+  height:100%
+}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--bg);
+  transition:background .2s,color .2s
+}
+button,input,select,textarea{
+  font:inherit;
+  color:inherit
+}
+button{
+  background:none;
+  border:none;
+  cursor:pointer
+}
+a{
+  color:inherit
+}
+:focus-visible{
+  outline:2px solid var(--red);
+  outline-offset:2px
+}
+svg{
+  stroke:currentColor;
+  fill:none;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex:none
+}
+.sr-only{
+  position:absolute;width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0)
+}
+
+/* ===== 整體版面（先暫定平板、電腦：左側欄；手機：底部導覽） ===== */
+
+.app{
+  display:flex;
+  min-height:100dvh
+}
+.sidebar{
+  position:sticky;
+  top:0;
+  height:100dvh;
+  width:96px;
+  flex:none;
+  border-right:1.5px solid var(--ink);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;padding:28px 0 20px;
+  background:var(--surface);
+  overflow-y:auto
+}
+.logo{
+  width:52px;
+  height:52px;
+  border-radius:var(--radius);
+  background:var(--red);
+  color:var(--on-red);
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  font-weight:700;
+  margin-bottom:12px;
+  flex:none
+}
+.nav{
+  width:72px;
+  min-height:58px;
+  border-radius:var(--radius);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  font-size:11px;
+  border:1.5px solid transparent;
+  flex:none
+}
+.nav.active{
+  background:var(--p1);
+  border-color:var(--ink);
+  font-weight:700
+}
+.nav svg{
+  width:22px;
+  height:22px
+}
+.spacer{
+  flex:1
+}
+main{
+  flex:1;
+  min-width:0;
+  padding:40px 32px 40px;
+  max-width:1080px;
+  margin:0 auto;
+  width:100%
+}
+[data-font="lg"] main{zoom:1.1} [data-font="xl"] main{zoom:1.22}
+@media (min-width:1200px){
+  .sidebar{
+    width:180px;
+    align-items:stretch;
+    padding:28px 16px
+  }
+  .logo{
+    margin-left:8px
+  }
+  .nav{
+    width:auto;
+    flex-direction:row;
+    justify-content:flex-start;
+    gap:12px;
+    padding:0 14px;
+    font-size:14px;
+    min-height:46px
+  }
+}
+@media (max-width:700px){
+  .app{
+    flex-direction:column
+  }
+  .sidebar{
+    position:fixed;
+    top:auto;
+    bottom:0;
+    left:0;
+    right:0;
+    height:auto;
+    width:100%;
+    flex-direction:row;
+    border-right:none;
+    border-top:1.5px solid var(--ink);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    overflow-x:auto;
+    overflow-y:hidden;
+    z-index:30;
+    gap:2px
+  }
+  .logo,.sidebar .spacer{
+    display:none
+  }
+  .nav{
+    width:64px;
+    min-height:52px;
+    font-size:10px
+  }
+  main{
+    padding:20px 16px 110px
+  }
+}
+
+/* ===== 一些拿來共用的元件 椰 ===== */
+
+.page{
+  display:none;
+  flex-direction:column;
+  gap:20px
+}
+.page.active{
+  display:flex
+}
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap
+}
+.header h1{
+  font-size:30px;
+  font-weight:700
+}
+.header p{
+  font-size:14px;
+  color:var(--muted);
+  margin-top:2px
+}
+.actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap
+}
+.icon-btn{
+  width:44px;
+  height:44px;
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  background:var(--surface);
+  display:grid;
+  place-items:center;
+  flex:none
+}
+.icon-btn.primary{
+  background:var(--red);
+  color:var(--on-red)
+}
+.icon-btn svg{
+  width:20px;
+  height:20px
+}
+.card{
+  background:var(--surface);
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:0
+}
+.card-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px
+}
+.card-head h3{
+  font-size:17px
+}
+.card-head span,.muted{
+  color:var(--muted);
+  font-size:13px
+}
+.row{
+  display:flex;
+  gap:16px
+}
+.row>*{
+  flex:1;
+  min-width:0
+}
+.side{
+  flex:none!important;
+  width:260px
+}
+@media (max-width:900px){
+  .row.stack-md{
+    flex-direction:column
+  }
+  .row.stack-md>.side{
+    width:auto
+  }
+}
+@media (max-width:700px){
+  .row.stack-sm{
+    flex-direction:column
+  }
+  .row.stack-sm>.side{
+    width:auto
+  }
+  .header h1{
+    font-size:26px
+  }
+}
+.chips{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap
+}
+.chip{
+  padding:7px 14px;
+  border:1.5px solid var(--ink);
+  border-radius:6px;
+  background:var(--surface);
+  font-size:14px;
+  white-space:nowrap
+}
+.chip.on{
+  background:var(--red);
+  color:var(--on-red);
+  font-weight:700
+}
+.tag{
+  font-size:12px;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:6px;
+  border:1px solid var(--ink);
+  background:var(--surface-2);
+  white-space:nowrap
+}
+.tag.red{
+  background:var(--red);
+  color:var(--on-red)
+}
+.btn{
+  padding:12px 18px;
+  border-radius:var(--radius);
+  border:1.5px solid var(--ink);
+  background:var(--surface);
+  font-weight:700;
+  font-size:15px;
+  text-align:center
+}
+.btn.dark{
+  background:var(--solid);
+  color:var(--on-solid);
+  border-color:var(--solid)
+}
+.btn.red{
+  background:var(--red);
+  color:var(--on-red);
+  border-color:var(--red)
+}
+.btn.danger{
+  color:var(--red);
+  border-color:var(--red)
+}
+.toggle{
+  width:52px;
+  height:30px;
+  border:1.5px solid var(--ink);
+  border-radius:8px;
+  background:var(--surface-2);
+  position:relative;
+  flex:none
+}
+.toggle::after{
+  content:"";
+  position:absolute;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--muted);
+  top:2.5px;left:3px;
+  transition:.2s
+}
+.toggle.on{
+  background:var(--red)
+}
+.toggle.on::after{
+  left:24px;
+  background:var(--surface)
+}
+.list-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0
+}
+.grow{
+  flex:1;
+  min-width:0
+}
+.sub{
+  font-size:12px;
+  color:var(--muted)
+}
+.empty{
+  color:var(--muted);
+  font-size:14px;
+  padding:8px 0
+}
+.search{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  background:var(--field);
+  color:var(--muted)
+}
+.search input{
+  border:none;
+  background:none;
+  outline:none;
+  flex:1;
+  min-width:0;
+  font-size:15px;
+  color:var(--ink)
+}
+.search svg{
+  width:18px;
+  height:18px
+}
+.field label{
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+  display:block;
+  margin-bottom:6px
+}
+.field input,.field select,.field textarea{
+  width:100%;
+  padding:12px 14px;
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  background:var(--field);
+  font-size:16px
+}
+.field textarea{
+  resize:vertical;
+  min-height:90px
+}
+.error{
+  color:var(--red);
+  font-size:13px;
+  min-height:18px
+}
+.avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1.5px solid var(--ink);
+  flex:none
+}
+.datebox{
+  width:52px;
+  flex:none;
+  border-radius:6px;
+  padding:6px 0;
+  text-align:center;
+  font-weight:700;
+  font-size:13px
+}
+.datebox small{
+  display:block;
+  font-weight:400;
+  font-size:10px
+}
+.vbar{
+  width:4px;
+  border-radius:2px;
+  flex:none;
+  align-self:stretch;
+  min-height:40px
+}
+.clickable{
+  cursor:pointer
+}
+
+/* ===== 首頁 ===== */
+
+.hero{
+  background:var(--p1);
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  padding:24px;
+  display:flex;
+  gap:24px;
+  align-items:center
+}
+.hero .ring{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  border:2px solid var(--ink);
+  background:var(--surface);
+  display:grid;
+  place-items:center;
+  flex:none
+}
+.hero .ring div{
+  width:98px;
+  height:98px;
+  border-radius:50%;
+  background:var(--p2)
+}
+.stats{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+  flex-wrap:wrap
+}
+.stat{
+  background:var(--surface);
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  padding:8px 16px;
+  text-align:center;
+  min-width:64px
+}
+.stat b{
+  font-family:var(--num);
+  font-size:22px;
+  display:block
+}
+@media (max-width:700px){
+  .hero{
+    padding:18px;
+    gap:16px
+  }
+  .hero .ring{
+    width:80px;
+    height:80px
+  }
+  .hero .ring div{
+    width:64px;
+    height:64px
+  }
+}
+.tiles{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:12px
+}
+@media (max-width:900px){
+  .tiles{
+    grid-template-columns:repeat(3,1fr)
+  }
+}
+.tile{
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  padding:14px 6px;display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  text-decoration:none;
+  text-align:center
+}
+.tile .ic{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:var(--surface);
+  color:var(--ink);
+  display:grid;
+  place-items:center
+}
+.tile .ic svg{
+  width:18px;
+  height:18px
+}
+.class{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:12px;
+  border-radius:var(--radius);
+  background:var(--surface-2);
+  border:1.5px solid var(--ink);
+  text-align:left;
+  width:100%
+}
+.class.now{
+  background:var(--red);
+  color:var(--on-red);
+  border-color:var(--red)
+}
+.class.now .sub{
+  color:var(--on-red)
+}
+.class.done{
+  opacity:.55
+}
+.class .t{
+  font-family:var(--num);
+  font-size:15px;
+  width:46px
+}
+.check{
+  width:20px;
+  height:20px;
+  border:1.5px solid var(--ink);
+  border-radius:6px;
+  flex:none
+}
+.check.done{
+  background:var(--red);
+  border-color:var(--red)
+}
+.done-text{
+  text-decoration:line-through;
+  color:var(--muted)
+}
+.inline-add{
+  display:flex;
+  gap:8px
+}
+.inline-add input{
+  flex:1;
+  min-width:0;
+  padding:9px 12px;
+  border:1.5px dashed var(--muted);
+  border-radius:8px;
+  background:none;
+  font-size:14px
+}
+
+/* ===== 課表 ===== */
+
+.tt-wrap{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch
+}
+.tt{
+  min-width:600px;
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  background:var(--surface);
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:76px repeat(5,1fr);
+  grid-template-rows:56px repeat(9,92px);
+  position:relative
+}
+.tt .dayh{
+  background:var(--surface-2);
+  display:grid;
+  place-items:center;
+  font-family:var(--num);
+  font-size:19px;
+  color:var(--muted);
+  line-height:1.1;
+  text-align:center
+}
+.tt .dayh.today{
+  background:var(--red);
+  color:var(--on-red)
+}
+.tt .dayh small{
+  font-family:var(--font);
+  font-size:10px;
+  display:block
+}
+.tt .period{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border-top:1px solid var(--line)
+}
+.tt .period .tm{
+  color:var(--red);
+  font-size:12px;
+  font-weight:700
+}
+.tt .period .no{
+  font-family:var(--num);
+  font-size:22px
+}
+.tt .cell{
+  border-top:1px solid var(--line);
+  cursor:pointer
+}
+.tt .cell:hover{
+  background:var(--surface-2)
+}
+.tt .shade{
+  background:var(--shade)
+}
+.course{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:flex-start;
+  margin:3px 4px;
+  background:var(--course);
+  border-radius:4px;
+  overflow:hidden;
+  padding:15px 9px 9px;
+  position:relative;
+  z-index:1;
+  text-align:left
+}
+.course::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:7px;
+  background:var(--course-bar)
+}
+.course.teal::before{
+  background:var(--course-teal)
+}
+.course.today{
+  outline:1.5px solid var(--red)
+}
+.course.now{
+  outline:3px solid var(--red)
+}
+.course b{
+  font-size:14px;
+  display:block;
+  line-height:1.35
+}
+.course span{
+  font-size:11px;
+  color:var(--muted);
+  display:block;
+  margin-top:5px
+}
+.course .has-note{
+  position:absolute;
+  right:6px;
+  bottom:6px;
+  font-size:11px
+}
+
+/* ===== 評價 ===== */
+
+.split{
+  display:flex;
+  gap:18px;
+  align-items:flex-start
+}
+.split .left{
+  width:300px;
+  flex:none;
+  display:flex;
+  flex-direction:column;
+  gap:12px
+}
+@media (max-width:900px){
+  .split{
+    flex-direction:column;
+    align-items:stretch
+  }
+  .split .left{
+    width:auto
+  }
+}
+.rv-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  background:var(--surface);
+  text-align:left;
+  width:100%
+}
+.rv-item.on{
+  background:var(--red);
+  color:var(--on-red)
+}
+.rv-item.on .sub,.rv-item.on .stars{
+  color:var(--on-red)
+}
+.stars{
+  font-size:12px;
+  letter-spacing:1px
+}
+.score{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  padding:16px;
+  background:var(--p1);
+  border-radius:var(--radius);
+  flex-wrap:wrap
+}
+.score .big{
+  font-family:var(--num);
+  font-size:46px;
+  text-align:center
+}
+.bar{
+  height:10px;
+  border-radius:5px;
+  background:var(--surface);
+  flex:1;
+  overflow:hidden;
+  min-width:60px
+}
+.bar i{
+  display:block;
+  height:100%;
+  border-radius:5px
+}
+.review{
+  background:var(--surface-2);
+  border-radius:var(--radius);
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:6px
+}
+.star-pick{
+  display:flex;
+  gap:4px;
+  font-size:30px;
+  color:var(--muted)
+}
+.star-pick button.on{
+  color:var(--red)
+}
+
+/* ===== 動態 ===== */
+
+.stories{
+  display:flex;
+  gap:16px;
+  padding:4px 0;
+  overflow-x:auto
+}
+.story{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  flex:none
+}
+.story .ring{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  border:3px solid var(--red);
+  background:var(--surface);
+  display:grid;
+  place-items:center;
+  position:relative
+}
+.story .ring.seen{
+  border-color:var(--muted)
+}
+.story .ring.me{
+  border:none;
+  background:var(--p1)
+}
+.story .ring div{
+  width:52px;
+  height:52px;
+  border-radius:50%
+}
+.story .plus{
+  position:absolute;
+  right:-2px;
+  bottom:-2px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--red);
+  color:var(--on-red);
+  display:grid;
+  place-items:center;
+  font-weight:700
+}
+.tabs{
+  display:inline-flex;
+  background:var(--surface-2);
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  padding:4px
+}
+.tabs button{
+  padding:8px 26px;
+  border-radius:6px;
+  font-size:15px
+}
+.tabs button.on{
+  background:var(--solid);
+  color:var(--on-solid);
+  font-weight:700
+}
+.feed-grid{
+  display:flex;
+  gap:16px;
+  align-items:flex-start
+}
+.feed-grid .posts{
+  width:min(560px,100%);
+  flex:none;
+  display:flex;
+  flex-direction:column;
+  gap:16px
+}
+@media (max-width:900px){
+  .feed-grid{
+    flex-direction:column;
+    align-items:stretch
+  }
+  .feed-grid .posts{
+    width:auto
+  }
+}
+.post{
+  background:var(--surface);
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  overflow:hidden}
+.post-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px
+}
+.post-photo{
+  display:block;
+  width:100%;
+  aspect-ratio:5/4;
+  height:auto
+}
+.post-text{
+  padding:24px 18px;
+  font-size:20px;
+  line-height:1.6;
+  background:var(--p1);
+  min-height:160px;
+  display:flex;
+  align-items:center
+}
+.post-actions{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 14px 6px
+}
+.post-actions div{
+  display:flex;
+  gap:16px
+}
+.post-actions svg{
+  width:24px;
+  height:24px
+}
+.liked svg{
+  color:var(--red);
+  fill:var(--red)
+}
+.post-body{
+  padding:0 14px 14px;
+  font-size:14px;
+  display:flex;
+  flex-direction:column;
+  gap:4px
+}
+.comments{
+  display:none;
+  flex-direction:column;
+  gap:6px;
+  padding-top:6px;
+  border-top:1px solid var(--line);
+  margin-top:6px
+}
+.comments.open{
+  display:flex
+}
+.thought{
+  display:flex;
+  gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid var(--line)
+}
+.thought .lcol{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px
+}
+.thought .line{
+  width:2px;
+  flex:1;
+  background:var(--line)
+}
+.thought .body{
+  flex:1;display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0
+}
+.thought .meta{
+  display:flex;
+  gap:16px;
+  color:var(--muted);
+  font-size:12px
+}
+.thought .meta button{
+  display:flex;
+  align-items:center;
+  gap:4px
+}
+.thought .meta svg{
+  width:18px;
+  height:18px
+}
+
+/* ===== 地圖 ===== */
+
+.map-layout{
+  display:flex;
+  gap:16px;
+  align-items:stretch;
+  min-height:620px
+}
+.map-panel{
+  width:340px;
+  flex:none;
+  max-height:calc(100dvh - 160px);
+  overflow-y:auto
+}
+.map-frame{
+  flex:1;
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  overflow:hidden;
+  position:relative;
+  min-height:420px;
+  background:var(--surface-2)
+}
+.map-frame iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0
+}
+[data-theme="dark"] .map-frame iframe{
+  filter:invert(.9) hue-rotate(180deg) brightness(.9)
+}
+@media (max-width:900px){
+  .map-layout{
+    flex-direction:column-reverse
+  }
+  .map-panel{
+    width:auto;
+    max-height:none
+  }
+    .map-frame{
+      min-height:340px
+    }
+  }
+.place{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:10px;
+  background:var(--surface-2);
+  border-radius:var(--radius);
+  text-align:left;width:100%;
+  border:1.5px solid transparent
+}
+.place.on{
+  border-color:var(--ink);
+  background:var(--p1)
+}
+.place .thumb{
+  width:46px;
+  height:46px;
+  border-radius:8px;
+  flex:none;
+  display:grid;
+  place-items:center
+}
+.place-detail{
+  border-top:1px solid var(--line);
+  padding-top:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px
+}
+
+/* ===== 記帳 ===== */
+
+.summary{
+  background:var(--red);
+  color:var(--on-red);
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:12px
+}
+.summary .amt{
+  font-family:var(--num);
+  font-size:44px
+}
+.track{
+  height:12px;
+  border-radius:6px;
+  background:rgba(255,255,255,.25);
+  overflow:hidden
+}
+.track i{
+  display:block;
+  height:100%;
+  background:#fff;
+  border-radius:6px;
+  transition:width .3s
+}
+.rec{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  background:var(--surface);
+  text-align:left;width:100%
+}
+.rec .ic{
+  width:40px;
+  height:40px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  flex:none
+}
+.week-bars{
+  display:flex;align-items:flex-end;
+  gap:8px;
+  height:150px
+}
+.week-bars div{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  color:var(--muted)
+}
+.week-bars i{
+  width:18px;
+  border-radius:6px;
+  border:1px solid var(--ink);
+  min-height:2px
+}
+
+/* ===== 可能是一些轉盤 ===== */
+
+.wheel-wrap{
+  position:relative;
+  width:min(360px,100%);
+  aspect-ratio:360/384;
+  margin:0 auto
+}
+.wheel{
+  position:absolute;
+  top:6.25%;
+  left:0;
+  width:100%;
+  height:auto;
+  aspect-ratio:1;
+  transition:transform 3.5s cubic-bezier(.17,.67,.12,1)
+}
+.pointer{
+  position:absolute;
+  top:0;left:50%;
+  transform:translateX(-50%);
+  width:0;
+  height:0;
+  border-left:16px solid transparent;
+  border-right:16px solid transparent;
+  border-top:30px solid var(--ink);
+  z-index:2
+}
+.hub{
+  position:absolute;
+  top:calc(6.25% + 50% * 360/384 - 30px);
+  left:calc(50% - 30px);
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:var(--surface);
+  border:4px solid var(--ink);
+  z-index:2
+}
+
+/* ===== 行事曆 ===== */
+
+.month{
+  display:grid;
+  grid-template-columns:repeat(7,1fr)
+}
+.month .wd{
+  text-align:center;
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+  padding:4px 0
+}
+.month .wd.we{
+  color:var(--red)
+}
+.day{
+  min-height:70px;
+  margin:2px;
+  border-radius:6px;
+  padding:6px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  text-align:left;
+  border:1.5px solid transparent
+}
+.day.other{
+  opacity:.35
+}
+.day .n{
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-size:15px
+}
+.day.we .n{
+  color:var(--red)
+}
+.day.sel{
+  background:var(--surface-2);
+  border-color:var(--ink)
+}
+.day.today .n{
+  background:var(--red);
+  color:var(--on-red);
+  font-weight:700
+}
+.day .ev{
+  height:5px;
+  border-radius:3px;
+  display:block
+}
+@media (max-width:700px){
+  .day{
+    min-height:52px;
+    padding:3px
+  }
+  .day .n{
+    width:26px;
+    height:26px;
+    font-size:13px
+  }
+}
+.weekview{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(90px,1fr));
+  gap:8px;
+  overflow-x:auto
+}
+.weekview .col{
+  background:var(--surface-2);
+  border-radius:var(--radius);
+  padding:8px;
+  min-height:220px;
+  display:flex;
+  flex-direction:column;
+  gap:6px
+}
+.weekview .col.today{
+  outline:1.5px solid var(--red)
+}
+.weekview .item{
+  background:var(--surface);
+  border-left:4px solid var(--p1);
+  padding:6px;
+  border-radius:4px;
+  font-size:12px;
+  text-align:left
+}
+.event{
+  display:flex;
+  gap:12px;
+  padding:12px;
+  background:var(--surface-2);
+  border-radius:var(--radius);
+  text-align:left;
+  width:100%;
+  align-items:center
+}
+
+/* ===== 提醒 ===== */
+
+.reminder{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px;
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  background:var(--surface);
+  cursor:pointer
+}
+.reminder .t{
+  font-size:22px;
+  font-weight:700;
+  font-family:var(--num);
+  width:68px}
+.reminder.gone{
+  opacity:.55
+}
+
+/* ===== 設定 / 學生證 ===== */
+
+.id-row{
+  display:flex;
+  gap:20px;
+  align-items:stretch;
+  flex-wrap:wrap
+}
+.idcard{
+  width:430px;
+  max-width:100%;
+  aspect-ratio:430/272;
+  flex:none;
+  border:1.5px solid var(--ink);
+  border-radius:14px;
+  background:var(--surface);
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 4px 10px rgba(62,40,20,.12);
+  container-type:inline-size
+}
+.idcard .band{
+  height:21%;
+  background:var(--red);
+  color:var(--on-red);
+  display:flex;align-items:center;
+  gap:2.5cqw;
+  padding:0 4cqw}
+.idcard .band .seal{
+  width:8.5cqw;
+  height:8.5cqw;
+  border-radius:50%;
+  background:var(--surface);
+  color:var(--red);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-size:4cqw
+}
+.idcard .band b{
+  font-size:4cqw
+}
+.idcard .band small{
+  display:block;
+  font-size:2.1cqw;
+  letter-spacing:.06em
+}
+.idcard .photo{
+  position:absolute;
+  left:4.2cqw;
+  top:27%;
+  width:24cqw;
+  height:48.5%;
+  border:1px solid var(--ink);
+  border-radius:6px;
+  background:var(--surface-2);
+  overflow:hidden
+}
+.idcard .photo::before{
+  content:"";
+  position:absolute;
+  width:46%;
+  height:36%;
+  border-radius:50%;
+  background:var(--p2);
+  left:27%;
+  top:18%
+}
+.idcard .photo::after{
+  content:"";
+  position:absolute;
+  width:88%;
+  height:60%;
+  border-radius:50%;
+  background:var(--p2);
+  left:6%;top:60%
+}
+.idcard dl{
+  position:absolute;
+  left:32.5cqw;
+  top:27%;
+  display:grid;
+  grid-template-columns:15cqw 1fr;
+  row-gap:1.8cqw;
+  font-size:3.3cqw
+}
+.idcard dt{
+  font-size:2.6cqw;
+  color:var(--muted);
+  padding-top:.6cqw
+}
+.idcard .barcode{
+  position:absolute;
+  left:32.5cqw;
+  top:79%;
+  width:62cqw;
+  height:11%;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)
+}
+.idcard .redline{
+  position:absolute;
+  left:4.2cqw;
+  top:79%;
+  width:24cqw;
+  height:4px;
+  background:var(--red);
+  border-radius:2px
+}
+.group h4{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:8px
+}
+.group .card{
+  padding:4px 18px;
+  gap:0
+}
+.group .item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+  font-size:15px;
+  width:100%;
+  text-align:left
+}
+.group .item:last-child{
+  border-bottom:none
+}
+
+/* ===== 彈窗、登入、通知 ===== */
+
+.overlay{
+  position:fixed;
+  inset:0;background:var(--dim);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:50;padding:16px
+}
+.overlay.open{
+  display:flex
+}
+.modal{
+  background:var(--surface);
+  border:1.5px solid var(--ink);
+  border-radius:12px;
+  padding:24px;
+  width:520px;
+  max-width:100%;
+  max-height:calc(100dvh - 32px);
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px}
+@media (max-width:700px){
+  .overlay{
+    align-items:flex-end;
+    padding:0
+  }
+  .modal{
+      border-radius:16px 16px 0 0;
+      width:100%;
+      max-height:88dvh;
+      padding:20px 18px calc(20px + env(safe-area-inset-bottom))
+  }
+}
+#toast{
+  position:fixed;
+  left:50%;
+  bottom:28px;
+  transform:translateX(-50%);
+  background:var(--solid);
+  color:var(--on-solid);
+  padding:14px 20px;
+  border-radius:10px;
+  font-size:15px;
+  display:none;z-index:60;
+  max-width:min(520px,92vw);
+  box-shadow:0 6px 18px rgba(0,0,0,.25)
+}
+@media (max-width:700px){
+  #toast{bottom:92px}
+}
+.login{
+  position:fixed;
+  inset:0;
+  background:var(--bg);
+  z-index:80;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px
+}
+.login.open{
+  display:flex
+}
+.login .card{
+  width:400px;
+  max-width:100%;
+  padding:32px;
+  gap:16px
+}
+.story-view{
+  position:fixed;
+  inset:0;
+  z-index:70;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.85)
+}
+.story-view.open{
+  display:flex
+}
+.story-card{
+  width:min(380px,92vw);
+  aspect-ratio:9/16;
+  border-radius:16px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:24px;
+  color:#3E3A34
+}
+.story-bar{
+  position:absolute;
+  top:12px;
+  left:12px;
+  right:12px;
+  height:3px;
+  background:rgba(255,255,255,.4);
+  border-radius:2px;
+  overflow:hidden
+}
+.story-bar i{
+  display:block;
+  height:100%;
+  width:0;
+  background:#fff
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ========== 導覽（平板/電腦在左邊、手機在下面） ========== -->
+
+  <nav class="sidebar" id="sidebar" aria-label="主要選單">
+    <div class="logo">成</div>
+    <button class="nav active" data-page="home"><i data-icon="home"></i><span>首頁</span></button>
+    <button class="nav" data-page="timetable"><i data-icon="calendar"></i><span>課表</span></button>
+    <button class="nav" data-page="reviews"><i data-icon="search"></i><span>評價</span></button>
+    <button class="nav" data-page="feed"><i data-icon="message"></i><span>動態</span></button>
+    <button class="nav" data-page="map"><i data-icon="map"></i><span>地圖</span></button>
+    <button class="nav" data-page="money"><i data-icon="wallet"></i><span>記帳</span></button>
+    <button class="nav" data-page="wheel"><i data-icon="refresh"></i><span>轉盤</span></button>
+    <button class="nav" data-page="calendar"><i data-icon="calendarDays"></i><span>行事曆</span></button>
+    <button class="nav" data-page="reminders"><i data-icon="bell"></i><span>提醒</span></button>
+    <div class="spacer"></div>
+    <button class="nav" data-page="settings"><i data-icon="settings"></i><span>設定</span></button>
+  </nav>
+
+  <main id="main">
+
+    <!-- ========== 首頁 ========== -->
+
+    <section class="page active" id="page-home">
+      <div class="header">
+        <div><h1 id="greet">Hello，同學</h1><p id="home-date">今天也要加油喔</p></div>
+        <div class="actions">
+          <button class="icon-btn" data-go="reviews" aria-label="搜尋課程"><i data-icon="search"></i></button>
+          <button class="icon-btn" data-go="reminders" aria-label="提醒"><i data-icon="bell"></i></button>
+        </div>
+      </div>
+      <div class="hero">
+        <div class="ring"><div></div></div>
+        <div class="grow">
+          <h2 style="font-size:26px" class="js-name">吳所謂</h2>
+          <p style="font-size:14px"><span class="js-dept">工業設計學系</span> · 大一 · 光復校區</p>
+          <div class="stats">
+            <button class="stat" data-go="timetable"><b id="stat-classes">0</b><span class="sub">堂課</span></button>
+            <button class="stat" id="stat-todo-btn"><b id="stat-todos">0</b><span class="sub">待辦</span></button>
+            <button class="stat" data-go="reminders"><b id="stat-rem">0</b><span class="sub">提醒</span></button>
+          </div>
+        </div>
+      </div>
+      <h3 style="font-size:18px">校園服務</h3>
+      <div class="tiles" id="tiles"></div>
+      <div class="row stack-md">
+        <div class="card"><div class="card-head"><h3 id="today-title">今日課程</h3><button class="muted" data-go="timetable">查看課表 ›</button></div><div id="today-classes" style="display:flex;flex-direction:column;gap:10px"></div></div>
+        <div class="card" id="todo-card"><div class="card-head"><h3>待辦事項</h3><span id="todo-count"></span></div><div id="todos" style="display:flex;flex-direction:column;gap:12px"></div>
+          <div class="inline-add"><input id="todo-input" placeholder="新增待辦，按 Enter" aria-label="新增待辦"><button class="chip" id="todo-add">＋</button></div></div>
+      </div>
+      <div class="card" style="gap:4px"><div class="card-head"><h3>公告與講座</h3></div><div id="news"></div></div>
+    </section>
+
+    <!-- ========== 課表 ========== -->
+
+    <section class="page" id="page-timetable">
+      <div class="header">
+        <div><h1>課表</h1><p>114 學年度 第 1 學期 · <span class="js-dept">工業設計學系</span> 大一</p></div>
+        <div class="actions"><button class="icon-btn primary" id="add-course" aria-label="新增課程"><i data-icon="plus"></i></button></div>
+      </div>
+      <div class="tt-wrap"><div class="tt" id="tt"></div></div>
+      <p class="sub" id="tt-note"></p>
+    </section>
+
+    <!-- ========== 課程評價 ========== -->
+
+    <section class="page" id="page-reviews">
+      <div class="header"><div><h1>課程評價</h1><p>搜尋課程、老師或系所</p></div></div>
+      <div class="split">
+        <div class="left">
+          <label class="search"><i data-icon="search"></i><input id="rv-search" placeholder="課程名、老師、系所" aria-label="搜尋課程"></label>
+          <div class="chips" id="rv-filter"><button class="chip on" data-f="top">評分高</button><button class="chip" data-f="fav">收藏</button><button class="chip" data-f="ge">通識</button><button class="chip" data-f="all">全部</button></div>
+          <div id="course-list" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+        <div class="card" style="flex:1;gap:16px;padding:22px" id="rv-detail"></div>
+      </div>
+    </section>
+
+    <!-- ========== 動態 ========== -->
+
+    <section class="page" id="page-feed">
+      <div class="header">
+        <div><h1>動態</h1><p>看看同學們今天在分享什麼</p></div>
+        <div class="actions"><button class="icon-btn primary" data-compose aria-label="發布動態"><i data-icon="plus"></i></button></div>
+      </div>
+      <div class="card-head" style="flex-wrap:wrap">
+        <div class="tabs" id="feed-tabs" role="tablist"><button class="on" data-tab="posts" role="tab">貼文</button><button data-tab="thoughts" role="tab">想法</button></div>
+        <div class="chips" id="feed-filter"><button class="chip on" data-f="follow">追蹤中</button><button class="chip" data-f="hot">熱門</button><button class="chip" data-f="dept">同系</button></div>
+      </div>
+      <div class="feed-grid" id="tab-posts">
+        <div class="posts" id="posts"></div>
+      </div>
+      <div class="card" id="tab-thoughts" style="display:none;padding:8px 20px;gap:0;max-width:640px">
+        <button class="thought" style="align-items:center;width:100%;text-align:left" data-compose="想法">
+          <span class="avatar" style="background:var(--p1)"></span>
+          <span class="body"><b style="font-size:14px" class="js-name">吳所謂</b><span class="muted">有什麼新鮮事？</span></span>
+          <span class="btn dark" style="padding:8px 16px;font-size:14px">發布</span>
+        </button>
+        <div id="thoughts-full"></div>
+      </div>
+    </section>
+
+    <!-- ========== 地圖 ========== -->
+
+    <section class="page" id="page-map">
+      <div class="header">
+        <div><h1>地圖</h1><p>成大周邊</p></div>
+        <div class="actions"><button class="btn dark" data-go="wheel" id="eat-btn">今天吃什麼？轉一下</button></div>
+      </div>
+      <div class="map-layout">
+        <div class="card map-panel">
+          <label class="search"><i data-icon="search"></i><input id="map-search" placeholder="搜尋地點、系館、店家" aria-label="搜尋地點"></label>
+          <div class="chips" id="map-filter"><button class="chip on" data-c="美食">美食</button><button class="chip" data-c="系館">系館</button><button class="chip" data-c="宿舍">宿舍</button><button class="chip" data-c="圖書館">圖書館</button></div>
+          <div id="places" style="display:flex;flex-direction:column;gap:8px"></div>
+          <a class="sub" href="https://nckumap.ncku.edu.tw/" target="_blank" rel="noopener">成大校園地圖官網 ↗</a>
+        </div>
+        <div class="map-frame"><p class="sub" style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px">地圖載入中……<br>一直沒出現的話，按右下角用 Google 地圖開啟</p><iframe id="map-iframe" title="地圖" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="btn dark" id="map-open" target="_blank" rel="noopener" style="position:absolute;right:12px;bottom:12px;z-index:2;padding:8px 14px;font-size:13px;text-decoration:none">在 Google 地圖開啟 ↗</a></div>
+      </div>
+    </section>
+
+    <!-- ========== 記帳 ========== -->
+
+    <section class="page" id="page-money">
+      <div class="header">
+        <div><h1>記帳</h1><p id="money-period"></p></div>
+        <div class="actions"><div class="chips" id="money-range"><button class="chip on" data-r="month">月</button><button class="chip" data-r="week">週</button></div><button class="icon-btn primary" id="add-record" aria-label="記一筆"><i data-icon="plus"></i></button></div>
+      </div>
+      <button class="summary" id="budget-btn" style="text-align:left">
+        <div class="card-head" style="align-items:flex-start;flex-wrap:wrap"><div><span style="font-size:14px" id="sum-label">本月支出</span><div class="amt" id="sum-amt">$ 0</div></div><div style="text-align:right"><span style="font-size:14px" id="sum-budget">預算 $ 0</span><div style="font-size:20px;font-weight:700" id="sum-left">剩 $ 0</div></div></div>
+        <div class="track"><i id="sum-track"></i></div>
+        <span style="font-size:13px" id="sum-note"></span>
+      </button>
+      <div class="chips" id="money-filter"></div>
+      <div class="row stack-md" style="align-items:flex-start">
+        <div id="records" style="display:flex;flex-direction:column;gap:10px"></div>
+        <div class="side" style="display:flex;flex-direction:column;gap:16px">
+          <div class="card"><h3 style="font-size:17px">分類佔比</h3><div id="cats" style="display:flex;flex-direction:column;gap:10px"></div></div>
+          <div class="card"><h3 style="font-size:17px">近 7 天</h3><div class="week-bars" id="week"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 轉盤 ========== -->
+
+    <section class="page" id="page-wheel">
+      <div class="header">
+        <div><h1 id="wheel-title">今天吃什麼？</h1><input id="wheel-title-input" maxlength="16" placeholder="輸入轉盤主題" aria-label="自訂轉盤主題" style="display:none;font-size:28px;font-weight:700;background:none;border:none;border-bottom:1.5px dashed var(--muted);outline:none;width:min(420px,80vw)"><p id="wheel-desc">轉盤幫你做決定</p></div>
+        <div class="chips" id="wheel-modes"><button class="chip on" data-mode="food" aria-pressed="true">吃什麼</button><button class="chip" data-mode="custom" aria-pressed="false">自訂</button></div>
+      </div>
+      <div class="row stack-md" style="align-items:flex-start">
+        <div class="card" style="align-items:center;gap:20px;padding:22px">
+          <div class="wheel-wrap"><div class="pointer"></div><svg class="wheel" id="wheel" viewBox="0 0 360 360"></svg><div class="hub"></div></div>
+          <div style="width:100%;background:var(--red);color:var(--on-red);border-radius:var(--radius);padding:14px 20px;text-align:center" aria-live="polite">
+            <div style="font-size:13px">結果</div><div id="wheel-result" style="font-size:28px;font-weight:700">還沒轉</div><div id="wheel-sub" style="font-size:13px"></div>
+          </div>
+          <button class="btn dark" style="width:100%" id="spin">開始轉動</button>
+        </div>
+        <div class="side" style="display:flex;flex-direction:column;gap:16px">
+          <div class="card" style="gap:8px"><div class="card-head"><h3>選項</h3><span id="opt-count"></span></div><div id="options" style="display:flex;flex-direction:column;gap:8px"></div>
+            <div class="inline-add"><input id="new-opt" placeholder="新增選項" aria-label="新增選項"><button class="chip" id="add-opt">＋</button></div></div>
+          <div class="card" style="gap:8px"><div class="card-head"><h3>最近結果</h3><button class="sub" id="clear-recent">清除</button></div>
+            <div id="recent" style="display:flex;flex-direction:column;gap:8px"></div>
+            <div class="list-row"><span class="grow sub" id="exclude-label">排除最近吃過的</span><button class="toggle on" id="exclude-recent" aria-label="排除最近轉到的選項"></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 行事曆 ========== -->
+
+    <section class="page" id="page-calendar">
+      <div class="header">
+        <div><h1>行事曆</h1><p id="cal-sub"></p></div>
+        <div class="actions"><div class="chips" id="cal-view"><button class="chip on" data-v="month">月</button><button class="chip" data-v="week">週</button><button class="chip" data-v="list">列表</button></div><button class="icon-btn primary" id="cal-add" aria-label="新增"><i data-icon="plus"></i></button></div>
+      </div>
+      <div class="card" style="padding:16px;gap:10px">
+        <div class="card-head" style="flex-wrap:wrap"><h3 style="font-size:22px" id="cal-title"></h3><div class="chips"><button class="chip" id="cal-prev">‹ 上一個</button><button class="chip" id="cal-today">今天</button><button class="chip" id="cal-next">下一個 ›</button></div></div>
+        <div id="cal-body"></div>
+        <div class="chips" style="gap:14px;font-size:12px;color:var(--muted)" id="cal-legend"></div>
+      </div>
+      <div class="row stack-md">
+        <div class="card"><div class="card-head"><h3 id="day-title"></h3><span id="day-count"></span></div><div id="day-events" style="display:flex;flex-direction:column;gap:10px"></div>
+          <button id="add-on-day" style="padding:12px;border:1.5px dashed var(--muted);border-radius:8px;color:var(--muted);text-align:left">＋　在這天新增提醒</button></div>
+        <div class="card side"><h3 style="font-size:17px">接下來</h3><div id="upcoming" style="display:flex;flex-direction:column;gap:10px"></div></div>
+      </div>
+    </section>
+
+    <!-- ========== 提醒 ========== -->
+
+    <section class="page" id="page-reminders">
+      <div class="header">
+        <div><h1>提醒</h1><p id="rem-sub"></p></div>
+        <div class="actions"><button class="icon-btn primary" id="rem-add" aria-label="新增提醒"><i data-icon="plus"></i></button></div>
+      </div>
+      <div class="chips" id="rem-filter"><button class="chip on" data-cat="">全部</button><button class="chip" data-cat="課程">課程</button><button class="chip" data-cat="作業">作業</button><button class="chip" data-cat="繳費">繳費</button><button class="chip" data-cat="生活">生活</button></div>
+      <div class="row stack-md" style="align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="card-head"><b class="muted" style="font-size:15px" id="rem-today-title">今天</b><span id="rem-today-count"></span></div>
+          <div id="today-reminders" style="display:flex;flex-direction:column;gap:10px"></div>
+          <div class="card-head" style="padding-top:8px"><b class="muted" style="font-size:15px">之後</b><span id="rem-later-count"></span></div>
+          <div id="later-reminders" style="display:flex;flex-direction:column;gap:10px"></div>
+          <div id="past-wrap" style="display:none;flex-direction:column;gap:10px"><b class="muted" style="font-size:15px;padding-top:8px">已經過了</b><div id="past-reminders" style="display:flex;flex-direction:column;gap:10px"></div></div>
+        </div>
+        <div class="side" style="display:flex;flex-direction:column;gap:16px">
+          <div class="card"><h3 style="font-size:17px">提醒方式</h3>
+            <div class="list-row"><span class="grow">推播通知</span><button class="toggle" id="opt-push" aria-label="推播通知"></button></div>
+            <div class="list-row"><span class="grow">鬧鐘響鈴</span><button class="toggle" id="opt-alarm" aria-label="鬧鐘響鈴"></button></div>
+            <div class="list-row"><span class="grow">同步到行事曆<span class="sub" style="display:block">只放單次提醒，重複的不放</span></span><button class="toggle" id="opt-sync" aria-label="同步到行事曆"></button></div>
+            <div class="list-row"><span class="grow">安靜時段 00–07</span><button class="toggle" id="opt-quiet" aria-label="安靜時段"></button></div>
+            <p class="sub" id="perm-status"></p>
+            <button class="btn" id="test-reminder" style="font-size:13px;padding:8px">測試一下提醒</button>
+          </div>
+          <div class="card" style="background:var(--p1)"><h3 style="font-size:17px">小建議</h3>
+            <p style="font-size:14px">期末考週快到了，要不要前一週每天晚上 9 點提醒你複習？</p>
+            <button class="btn dark" id="suggest-btn">加入提醒</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 設定 ========== -->
+
+    <section class="page" id="page-settings">
+      <div class="header"><div><h1>設定</h1></div></div>
+      <div class="id-row">
+        <div class="idcard" aria-label="學生證">
+          <div class="band"><div class="seal">成</div><div class="grow"><b>國立成功大學</b><small>NATIONAL CHENG KUNG UNIVERSITY</small></div><b>學生證</b></div>
+          <div class="photo"></div>
+          <dl>
+            <dt>姓名</dt><dd style="font-weight:700" class="js-name">吳所謂</dd>
+            <dt>學號</dt><dd class="js-sid">F64125021</dd>
+            <dt>系所</dt><dd class="js-dept">工業設計學系</dd>
+            <dt>年級</dt><dd>學士班 一年級</dd>
+            <dt>有效期限</dt><dd>2027.09.30</dd>
+          </dl>
+          <div class="redline"></div>
+          <div class="barcode"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;flex:1;min-width:220px">
+          <div style="background:var(--p1);border:1.5px solid var(--ink);border-radius:var(--radius);padding:16px"><b style="font-size:18px">在學中</b><p class="sub">115 學年度第 1 學期已註冊</p></div>
+          <button class="btn" id="lost-btn">掛失 · 補發</button>
+          <p style="border:1.5px dashed var(--muted);border-radius:8px;padding:12px 14px;font-size:12px;color:var(--muted)">學生證資料由學校校務系統同步，無法在 App 裡修改。資料有誤請洽註冊組。</p>
+        </div>
+      </div>
+      <div class="row stack-sm" style="align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="group"><h4>帳號連結</h4><div class="card" id="links-card"></div></div>
+          <div class="group"><h4>通知</h4><div class="card">
+            <div class="item">課程提醒（上課前 10 分鐘）<button class="toggle" id="set-classrem" aria-label="課程提醒"></button></div>
+            <div class="item">作業截止提醒<button class="toggle" id="set-hw" aria-label="作業截止提醒"></button></div>
+            <div class="item">公告與講座<button class="toggle" id="set-news" aria-label="公告與講座"></button></div>
+            <div class="item">動態回覆<button class="toggle" id="set-reply" aria-label="動態回覆"></button></div></div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="group"><h4>外觀</h4><div class="card">
+            <div class="item">深色模式<button class="toggle" id="set-dark" aria-label="深色模式"></button></div>
+            <button class="item" id="set-font">字體大小<span class="muted" id="font-label">標準 ›</span></button></div></div>
+          <div class="group"><h4>其他</h4><div class="card">
+            <button class="item" id="semester-btn">學期設定<span class="muted">115-1 ›</span></button>
+            <button class="item" id="feedback-btn">意見回饋<span class="muted">›</span></button>
+            <button class="item" id="reset-btn">清除 App 資料<span class="muted">回到預設 ›</span></button></div></div>
+        </div>
+      </div>
+      <button class="btn" id="logout-btn">登出</button>
+    </section>
+  </main>
+</div>
+
+<!-- ========== 登入畫面 ========== -->
+
+<div class="login" id="login" role="dialog" aria-label="登入">
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px"><div class="logo" style="margin:0">成</div><div><h1 style="font-size:24px">成大 APP</h1><p class="sub">國立成功大學 校園生活小幫手</p></div></div>
+    <div class="field"><label for="login-id">學號</label><input id="login-id" placeholder="例如：F64125021" autocomplete="username"></div>
+    <div class="field"><label for="login-pw">密碼</label><input id="login-pw" type="password" placeholder="成功入口密碼" autocomplete="current-password"></div>
+    <p class="error" id="login-error" aria-live="polite"></p>
+    <button class="btn red" id="login-btn">登入</button>
+    <button class="btn" id="login-portal">用成功入口登入</button>
+    <p class="sub">這是示範畫面：帳號密碼不會被傳送或儲存，輸入任意學號即可進入。</p>
+  </div>
+</div>
+
+<!-- ========== 彈窗 ========== -->
+<div class="overlay" id="modal-reminder"><div class="modal" role="dialog" aria-labelledby="r-heading">
+  <div class="card-head"><h2 style="font-size:22px" id="r-heading">新增提醒</h2><button class="muted" data-close aria-label="關閉">✕</button></div>
+  <div class="field"><label for="r-title">標題</label><input id="r-title" placeholder="例如：交微積分習題" maxlength="30"></div>
+  <div class="row" style="gap:12px">
+    <div class="field"><label for="r-date">日期</label><input id="r-date" type="date"></div>
+    <div class="field"><label for="r-time">時間</label><input id="r-time" type="time" value="21:00"></div>
+  </div>
+  <div class="field"><label for="r-note">備註（選填）</label><input id="r-note" placeholder="例如：物理系館 36104" maxlength="40"></div>
+  <div class="field"><label>重複</label><div class="chips one" id="r-repeat"><button class="chip on" data-val="none">不重複</button><button class="chip" data-val="daily">每天</button><button class="chip" data-val="weekly">每週</button><button class="chip" data-val="monthly">每月</button></div></div>
+  <div class="field"><label>分類</label><div class="chips one" id="r-cat"><button class="chip" data-val="課程">課程</button><button class="chip on" data-val="作業">作業</button><button class="chip" data-val="繳費">繳費</button><button class="chip" data-val="生活">生活</button></div></div>
+  <p class="error" id="r-error" aria-live="polite"></p>
+  <div class="row" style="gap:10px"><button class="btn danger" id="r-delete" style="display:none">刪除</button><button class="btn" data-close>取消</button><button class="btn dark" id="r-save" data-submit>儲存</button></div>
+</div></div>
+
+<div class="overlay" id="modal-course"><div class="modal" role="dialog" aria-labelledby="c-heading">
+  <div class="card-head"><h2 style="font-size:22px" id="c-heading">課程</h2><button class="muted" data-close aria-label="關閉">✕</button></div>
+  <div class="field"><label for="c-name">課名</label><input id="c-name" maxlength="30"></div>
+  <div class="row" style="gap:12px">
+    <div class="field"><label for="c-room">教室</label><input id="c-room" maxlength="30" placeholder="例如：工設系館 2F"></div>
+    <div class="field"><label for="c-teacher">老師</label><input id="c-teacher" maxlength="20" placeholder="還沒填"></div>
+  </div>
+  <div class="row" style="gap:12px">
+    <div class="field"><label for="c-day">星期</label><select id="c-day"><option value="0">週一</option><option value="1">週二</option><option value="2">週三</option><option value="3">週四</option><option value="4">週五</option></select></div>
+    <div class="field"><label for="c-start">開始節次</label><select id="c-start"></select></div>
+    <div class="field"><label for="c-len">連續幾節</label><select id="c-len"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+  </div>
+  <div class="field"><label>顏色</label><div class="chips one" id="c-color"><button class="chip on" data-val="">橘色</button><button class="chip" data-val="teal">藍綠</button></div></div>
+  <div class="field"><label for="c-note">課程筆記</label><textarea id="c-note" placeholder="例如：期末報告 1/9 交、要帶水彩（Shift+Enter 換行）"></textarea></div>
+  <p class="error" id="c-error" aria-live="polite"></p>
+  <div class="row" style="gap:10px"><button class="btn danger" id="c-delete">刪除課程</button><button class="btn" data-close>取消</button><button class="btn dark" id="c-save" data-submit>儲存</button></div>
+</div></div>
+
+<div class="overlay" id="modal-record"><div class="modal" role="dialog" aria-labelledby="m-heading">
+  <div class="card-head"><h2 style="font-size:22px" id="m-heading">記一筆</h2><button class="muted" data-close aria-label="關閉">✕</button></div>
+  <div class="field"><label for="m-amt">金額</label><input id="m-amt" type="number" inputmode="numeric" min="1" step="1" placeholder="例如：120"></div>
+  <div class="field"><label for="m-name">項目</label><input id="m-name" maxlength="30" placeholder="例如：午餐 · 阿明牛肉湯"></div>
+  <div class="field"><label for="m-date">日期</label><input id="m-date" type="date"></div>
+  <div class="field"><label>分類</label><div class="chips one" id="m-cat"></div></div>
+  <p class="error" id="m-error" aria-live="polite"></p>
+  <div class="row" style="gap:10px"><button class="btn danger" id="m-delete" style="display:none">刪除</button><button class="btn" data-close>取消</button><button class="btn dark" id="m-save" data-submit>儲存</button></div>
+</div></div>
+
+<div class="overlay" id="modal-budget"><div class="modal" role="dialog" aria-labelledby="b-heading">
+  <div class="card-head"><h2 style="font-size:22px" id="b-heading">每月預算</h2><button class="muted" data-close aria-label="關閉">✕</button></div>
+  <div class="field"><label for="b-amt">金額</label><input id="b-amt" type="number" inputmode="numeric" min="1" step="100"></div>
+  <p class="error" id="b-error" aria-live="polite"></p>
+  <div class="row" style="gap:10px"><button class="btn" data-close>取消</button><button class="btn dark" id="b-save" data-submit>儲存</button></div>
+</div></div>
+
+<div class="overlay" id="modal-review"><div class="modal" role="dialog" aria-labelledby="w-heading">
+  <div class="card-head"><h2 style="font-size:22px" id="w-heading">寫評價</h2><button class="muted" data-close aria-label="關閉">✕</button></div>
+  <div class="field"><label>評分</label><div class="star-pick" id="w-stars"></div></div>
+  <div class="field"><label for="w-text">心得</label><textarea id="w-text" maxlength="300" placeholder="上課內容、作業量、考試方式……（Shift+Enter 換行）"></textarea></div>
+  <p class="error" id="w-error" aria-live="polite"></p>
+  <div class="row" style="gap:10px"><button class="btn" data-close>取消</button><button class="btn dark" id="w-save" data-submit>送出評價</button></div>
+</div></div>
+
+<div class="overlay" id="modal-compose"><div class="modal" role="dialog" aria-labelledby="p-heading">
+  <div class="card-head"><button class="muted" style="font-size:15px" data-close>取消</button><h2 style="font-size:18px" id="p-heading">新動態</h2><button class="btn red" style="padding:8px 16px;font-size:14px" id="p-publish" data-submit>發布</button></div>
+  <div class="tabs" id="p-type"><button data-val="貼文">貼文</button><button class="on" data-val="想法">想法</button></div>
+  <div style="display:flex;gap:12px"><span class="avatar" style="background:var(--p1)"></span><div class="grow"><b style="font-size:15px" class="js-name">吳所謂</b><textarea id="p-text" rows="5" maxlength="300" placeholder="分享一下今天的想法……" style="width:100%;border:none;background:none;font-size:16px;resize:none;outline:none;margin-top:4px"></textarea></div></div>
+  <p class="error" id="p-error" aria-live="polite"></p>
+  <p class="sub">貼文會用你的文字當成圖卡；公開給：全校</p>
+</div></div>
+
+<div class="overlay" id="modal-confirm" style="z-index:55"><div class="modal" role="alertdialog" aria-labelledby="cf-text" style="width:400px">
+  <p id="cf-text" style="font-size:17px;font-weight:700"></p>
+  <p class="sub" id="cf-sub">刪除之後就不能復原了。</p>
+  <div class="row" style="gap:10px"><button class="btn" id="cf-no">取消</button><button class="btn red" id="cf-yes" data-submit>刪除</button></div>
+</div></div>
+<div class="overlay" id="modal-info"><div class="modal" role="dialog" aria-labelledby="i-heading">
+  <div class="card-head"><h2 style="font-size:20px" id="i-heading"></h2><button class="muted" data-close aria-label="關閉">✕</button></div>
+  <div id="i-body" style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.7"></div>
+  <div class="row" style="gap:10px" id="i-actions"></div>
+</div></div>
+
+<div class="story-view" id="story-view" role="dialog" aria-label="限時動態"><div class="story-card" id="story-card"><div class="story-bar"><i id="story-progress"></i></div><b id="story-name" style="font-size:20px"></b><p id="story-text" style="font-size:16px;margin-top:6px"></p><p style="font-size:12px;margin-top:12px;opacity:.7">點一下關閉</p></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+
+/* =========================================================
+   小工具
+   ========================================================= */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const isoOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseISO=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+const todayISO=()=>isoOf(new Date());
+const addDays=(iso,n)=>{const d=parseISO(iso);d.setDate(d.getDate()+n);return isoOf(d);};
+const md=iso=>{const d=parseISO(iso);return pad(d.getMonth()+1)+'/'+pad(d.getDate());};
+const WD=['日','一','二','三','四','五','六'];
+const nowHM=()=>{const n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes());};
+const money=n=>'$ '+Math.round(n).toLocaleString();
+// 資料存在瀏覽器（localStorage），每個功能一個 key
+function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));if(v!==null&&v!==undefined)return v;}catch(e){}return typeof fallback==='function'?fallback():fallback;}
+function save(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+let toastTimer;function toast(msg){const el=$('#toast');el.textContent=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',4500);}
+function openModal(id){$('#modal-'+id).classList.add('open');}
+function closeModals(){$$('.overlay').forEach(o=>o.classList.remove('open'));}
+function setOne(sel,val){$$(sel+' .chip').forEach(c=>c.classList.toggle('on',c.dataset.val===val));}
+function getOne(sel){const c=$(sel+' .chip.on');return c?c.dataset.val:null;}
+let cfYes=null;
+function askConfirm(text,onYes){$('#cf-text').textContent=text;cfYes=onYes;$('#modal-confirm').classList.add('open');setTimeout(()=>$('#cf-no').focus(),30);}
+function closeConfirm(){$('#modal-confirm').classList.remove('open');cfYes=null;}
+function info(title,html,actions){$('#i-heading').textContent=title;$('#i-body').innerHTML=html;$('#i-actions').innerHTML=(actions||'<button class="btn dark" data-close>好</button>');openModal('info');}
+
+/* ===== 圖示（Lucide 線條圖示） ===== */
+
+const ICONS={
+  home:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  calendar:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  calendarDays:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  message:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  map:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  bell:'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
+  settings:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+  heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  comment:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  send:'<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
+  bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  repost:'<path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/>',
+  chevron:'<path d="m9 18 6-6-6-6"/>',
+  link:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  note:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  todo:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/>',
+  food:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  building:'<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>',
+  bed:'<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>',
+  book:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>',
+  nav:'<polygon points="3 11 22 2 13 21 11 13 3 11"/>'
+};
+const icon=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]||''}</svg>`;
+function paintIcons(root=document){root.querySelectorAll('i[data-icon]').forEach(el=>{el.outerHTML=icon(el.dataset.icon);});}
+
+/* =========================================================
+   個人資料、登入、外觀
+   ========================================================= */
+
+const PROFILE={name:'吳所謂',dept:'工業設計學系',sid:'F64125021'};
+function paintProfile(){$$('.js-name').forEach(e=>e.textContent=PROFILE.name);$$('.js-dept').forEach(e=>e.textContent=PROFILE.dept);$$('.js-sid').forEach(e=>e.textContent=PROFILE.sid);}
+const SET=load('ncku-settings',{loggedIn:true,dark:false,font:'std',classrem:true,hw:true,news:false,reply:true,links:{portal:true,moodle:true,mis:false}});
+const saveSet=()=>save('ncku-settings',SET);
+function applyLook(){document.documentElement.dataset.theme=SET.dark?'dark':'light';document.documentElement.dataset.font=SET.font;$('meta[name=theme-color]').content=SET.dark?'#1C1915':'#F2EBDD';
+  $('#set-dark').classList.toggle('on',SET.dark);$('#font-label').textContent={std:'標準',lg:'大',xl:'特大'}[SET.font]+' ›';}
+function showLogin(v){$('#login').classList.toggle('open',v);if(v)setTimeout(()=>$('#login-id').focus(),50);}
+$('#login-btn').onclick=()=>{const id=$('#login-id').value.trim();if(!id){$('#login-error').textContent='請輸入學號';return;}if(!$('#login-pw').value){$('#login-error').textContent='請輸入密碼';return;}
+  $('#login-pw').value='';$('#login-error').textContent='';SET.loggedIn=true;saveSet();showLogin(false);go('home');toast('歡迎回來，'+PROFILE.name);};
+$('#login-portal').onclick=()=>{$('#login-error').textContent='';SET.loggedIn=true;saveSet();showLogin(false);go('home');toast('已透過成功入口登入（示範）');};
+$('#login-pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#login-btn').click();});
+$('#logout-btn').onclick=()=>info('要登出嗎？','<p>登出後要重新登入才能使用。你的提醒、記帳、課表筆記會留在這台裝置上。</p>','<button class="btn" data-close>取消</button><button class="btn red" id="confirm-logout">登出</button>');
+document.addEventListener('click',e=>{if(e.target.id==='confirm-logout'){closeModals();SET.loggedIn=false;saveSet();$('#login-id').value='';showLogin(true);}});
+$('#set-dark').addEventListener('click',()=>setTimeout(()=>{SET.dark=$('#set-dark').classList.contains('on');saveSet();applyLook();drawWheel();},0));
+$('#set-font').onclick=()=>{SET.font={std:'lg',lg:'xl',xl:'std'}[SET.font];saveSet();applyLook();toast('字體大小：'+{std:'標準',lg:'大',xl:'特大'}[SET.font]);};
+[['#set-classrem','classrem'],['#set-hw','hw'],['#set-news','news'],['#set-reply','reply']].forEach(([s,k])=>{$(s).classList.toggle('on',!!SET[k]);$(s).addEventListener('click',()=>setTimeout(()=>{SET[k]=$(s).classList.contains('on');saveSet();},0));});
+const LINKS=[['portal','成功入口','https://i.ncku.edu.tw/'],['moodle','Moodle','https://moodle.ncku.edu.tw/'],['mis','校務系統','https://i.ncku.edu.tw/']];
+function drawLinks(){$('#links-card').innerHTML=LINKS.map(([k,l,url])=>`<a class="item" href="${url}" target="_blank" rel="noopener" style="text-decoration:none">${l}<span class="muted">打開 ↗</span></a>`).join('');}
+$('#lost-btn').onclick=()=>info('學生證掛失 · 補發','<p>學生證遺失請先到成功入口辦理掛失，避免被冒用；補發請帶身分證到註冊組辦理。</p><p class="sub">實際流程以註冊組公告為準。</p>','<a class="btn" href="https://reg-acad.ncku.edu.tw/" target="_blank" rel="noopener">註冊組網站 ↗</a><button class="btn dark" data-close>知道了</button>');
+$('#semester-btn').onclick=()=>info('學期設定','<p>目前學期：115-1（115 學年度第 1 學期）</p><p class="sub">切換學期之後課表、行事曆會一起換（之後串學校資料時再做）。</p>');
+$('#feedback-btn').onclick=()=>info('意見回饋','<div class="field"><label for="fb-text">想跟我們說什麼？</label><textarea id="fb-text" placeholder="哪裡不好用、想要什麼功能……（Shift+Enter 換行）"></textarea></div><p class="error" id="fb-error"></p>','<button class="btn" data-close>取消</button><button class="btn dark" id="fb-send" data-submit>送出</button>');
+document.addEventListener('click',e=>{if(e.target.id==='fb-send'){const t=$('#fb-text').value.trim();if(!t){$('#fb-error').textContent='請先寫點內容';return;}const fb=load('ncku-feedback',[]);fb.push({t,at:new Date().toISOString()});save('ncku-feedback',fb);closeModals();toast('謝謝你的回饋！');}});
+$('#reset-btn').onclick=()=>info('清除 App 資料','<p>會把提醒、記帳、課表修改、轉盤、動態全部恢復成預設，並登出。</p>','<button class="btn" data-close>取消</button><button class="btn danger" id="confirm-reset">清除</button>');
+document.addEventListener('click',e=>{if(e.target.id==='confirm-reset'){Object.keys(localStorage).filter(k=>k.startsWith('ncku-')).forEach(k=>localStorage.removeItem(k));location.reload();}});
+
+/* =========================================================
+   課表（首頁的今日課程也是從這裡算的）
+   ========================================================= */
+
+// 節次：[名稱, 開始, 結束]
+
+const PERIODS=[['1','08:00','08:50'],['2','09:00','09:50'],['3','10:10','11:00'],['4','11:10','12:00'],['N','12:10','13:00'],['5','13:10','14:00'],['6','14:20','15:10'],['7','15:20','16:10'],['8','16:20','17:10']];
+const DEFAULT_COURSES=[
+  {id:1,day:0,start:0,len:2,name:'微積分',room:'工設系館',teacher:'',note:''},
+  {id:2,day:2,start:0,len:2,name:'微積分',room:'工設系館',teacher:'',note:''},
+  {id:3,day:2,start:2,len:2,name:'通識專題講座--大學導航',room:'資訊大樓格致大講堂',teacher:'',note:''},
+  {id:4,day:4,start:2,len:2,name:'基礎水中有氧與健康知能',room:'綜合體育館',teacher:'',note:'記得帶泳衣、泳帽'},
+  {id:5,day:0,start:5,len:2,name:'傾聽與對話：冰山理論奇幻之旅',room:'資訊大樓格致大講堂',teacher:'',note:''},
+  {id:6,day:0,start:7,len:2,name:'數位人文：典藏與策展',room:'工管系館 61104',teacher:'',note:''},
+  {id:7,day:1,start:5,len:4,name:'基本設計',room:'工設系館',teacher:'',note:''},
+  {id:8,day:2,start:5,len:2,name:'繪畫',room:'工設系館',teacher:'',note:'要帶水彩',color:'teal'},
+  {id:9,day:4,start:5,len:4,name:'基本設計',room:'工設系館',teacher:'',note:''}];
+let COURSES=load('ncku-courses',DEFAULT_COURSES);
+const saveCourses=()=>save('ncku-courses',COURSES);
+const todayIdx=()=>{const d=new Date().getDay();return d>=1&&d<=5?d-1:-1;}; // 0=週一；週末回傳 -1
+const courseTime=c=>[PERIODS[c.start][1],PERIODS[Math.min(c.start+c.len-1,PERIODS.length-1)][2]];
+function coursesOn(dayIdx){return COURSES.filter(c=>c.day===dayIdx).sort((a,b)=>a.start-b.start);}
+function courseState(c){const [s,e]=courseTime(c),n=nowHM();return n>=e?'done':n>=s?'now':'later';}
+function drawTimetable(){const td=todayIdx();let h='<div class="dayh"></div>';['MON','TUE','WED','THU','FRI'].forEach((d,i)=>{h+=`<div class="dayh ${i===td?'today':''}">${d}${i===td?'<small>今天</small>':''}</div>`;});
+  PERIODS.forEach(([p,s],r)=>{const sh=[1,3,5,7].includes(r)?'shade':'';h+=`<div class="period ${sh}" style="grid-row:${r+2};grid-column:1"><span class="tm">(${s})</span><span class="no">${p}</span></div>`;for(let d=0;d<5;d++)h+=`<div class="cell ${sh}" style="grid-row:${r+2};grid-column:${d+2}" data-empty="${d},${r}" title="新增課程"></div>`;});
+  COURSES.forEach(c=>{const st=c.day===td?courseState(c):'';h+=`<button class="course ${c.color||''} ${c.day===td?'today':''} ${st==='now'?'now':''}" style="grid-column:${c.day+2};grid-row:${c.start+2}/span ${c.len}" data-course="${c.id}"><b>${esc(c.name)}</b><span>${esc(c.room)}</span>${c.teacher?`<span>${esc(c.teacher)}</span>`:''}${c.note?'<span class="has-note" aria-label="有筆記">📝</span>':''}</button>`;});
+  $('#tt').innerHTML=h;
+  const list=td>=0?coursesOn(td):[];const nowC=list.find(c=>courseState(c)==='now'),next=list.find(c=>courseState(c)==='later');
+  $('#tt-note').textContent=(td<0?'今天是週末，沒有課。':nowC?`正在上：${nowC.name}（${nowC.room}）`:next?`下一堂：${courseTime(next)[0]} ${next.name} · ${next.room}`:'今天的課都上完了。')+'　｜　點課程可查看、編輯教室、老師與課程筆記；點空白格可以新增課程';}
+function drawToday(){const td=todayIdx(),now=new Date();$('#home-date').textContent=`${now.getMonth()+1} 月 ${now.getDate()} 日 星期${WD[now.getDay()]} · 今天也要加油喔`;
+  const h=now.getHours();$('#greet').textContent=(h<5?'夜深了':h<11?'早安':h<14?'午安':h<18?'午安':'晚安')+'，同學';
+  const list=td>=0?coursesOn(td):[];$('#stat-classes').textContent=list.length;$('#today-title').textContent=`今日課程 · ${list.length} 堂`;
+  if(!list.length){const nd=[1,2,3,4,5].map(k=>(now.getDay()+k)%7).find(d=>d>=1&&d<=5);const nxt=coursesOn(nd-1)[0];
+    $('#today-classes').innerHTML=`<p class="empty">今天沒有課 🎉</p>${nxt?`<p class="sub">下一個上課日是週${WD[nd]}，第一堂 ${courseTime(nxt)[0]} ${esc(nxt.name)}</p>`:''}`;return;}
+  $('#today-classes').innerHTML=list.map(c=>{const st=courseState(c);const [s,e]=courseTime(c);return `<button class="class ${st==='now'?'now':''} ${st==='done'?'done':''}" data-course="${c.id}"><span class="t">${s}</span><span class="grow"><b style="font-size:15px">${esc(c.name)}</b><span class="sub" style="display:block">${esc(c.room)} · 到 ${e}</span></span>${st==='now'?'<b style="font-size:12px">進行中</b>':st==='done'?'<span class="sub">已下課</span>':''}</button>`;}).join('');}
+let editingCourse=null;
+$('#c-start').innerHTML=PERIODS.map(([p,s],i)=>`<option value="${i}">第 ${p} 節（${s}）</option>`).join('');
+function openCourse(id,preset){editingCourse=id||null;const c=id?COURSES.find(x=>x.id===id):Object.assign({name:'',room:'',teacher:'',note:'',day:0,start:0,len:2,color:''},preset);
+  $('#c-heading').textContent=id?c.name:'新增課程';$('#c-name').value=c.name;$('#c-room').value=c.room;$('#c-teacher').value=c.teacher||'';$('#c-note').value=c.note||'';$('#c-day').value=c.day;$('#c-start').value=c.start;$('#c-len').value=c.len;setOne('#c-color',c.color||'');
+  $('#c-delete').style.display=id?'':'none';$('#c-error').textContent='';openModal('course');}
+$('#c-save').onclick=()=>{const name=$('#c-name').value.trim();if(!name){$('#c-error').textContent='請輸入課名';return;}
+  const data={name,room:$('#c-room').value.trim(),teacher:$('#c-teacher').value.trim(),note:$('#c-note').value.trim(),day:+$('#c-day').value,start:+$('#c-start').value,len:+$('#c-len').value,color:getOne('#c-color')};
+  if(data.start+data.len>PERIODS.length){$('#c-error').textContent='超過最後一節了，請調整節數';return;}
+  const clash=COURSES.find(c=>c.id!==editingCourse&&c.day===data.day&&data.start<c.start+c.len&&c.start<data.start+data.len);if(clash){$('#c-error').textContent=`跟「${clash.name}」時間重疊了`;return;}
+  if(editingCourse)Object.assign(COURSES.find(c=>c.id===editingCourse),data);else COURSES.push(Object.assign({id:Date.now()},data));
+  saveCourses();drawTimetable();drawToday();closeModals();toast(editingCourse?'課程已更新':'已新增課程');};
+$('#c-delete').onclick=()=>{const c=COURSES.find(x=>x.id===editingCourse);if(!c)return;askConfirm(`刪除「${c.name}」這堂課？`,()=>{COURSES=COURSES.filter(x=>x.id!==c.id);saveCourses();drawTimetable();drawToday();closeModals();toast('已刪除課程');});};
+$('#add-course').onclick=()=>openCourse(null,{});
+$('#tt').addEventListener('click',e=>{const c=e.target.closest('[data-course]');if(c){openCourse(+c.dataset.course);return;}const cell=e.target.closest('[data-empty]');if(cell){const [d,r]=cell.dataset.empty.split(',').map(Number);openCourse(null,{day:d,start:r,len:1});}});
+$('#today-classes').addEventListener('click',e=>{const c=e.target.closest('[data-course]');if(c)openCourse(+c.dataset.course);});
+
+/* =========================================================
+   首頁：校園服務、待辦、公告
+   ========================================================= */
+// 校園服務：[名稱, 圖示, 底色, 字色, 連結]　連結填 '#map' 代表開 App 內的地圖頁
+// ※ 有標「請確認」的網址是推測的，上線前請到學校網站確認
+
+const TILES=[
+  ['成功入口','link','var(--red)','var(--on-red)','https://i.ncku.edu.tw/'],
+  ['Moodle','note','var(--p1)','','https://moodle.ncku.edu.tw/'],           // 請確認
+  ['在學證明','todo','var(--p2)','','https://reg-acad.ncku.edu.tw/'],       // 註冊組；在學證明多半從成功入口申請
+  ['繳註冊費','wallet','var(--p3)','','https://i.ncku.edu.tw/'],            // 請確認：學雜費繳費單入口，先連成功入口
+  ['宿舍費','home','var(--red)','var(--on-red)','https://housing-osa.ncku.edu.tw/'], // 住宿服務組
+  ['校園地圖','map','var(--p1)','','#map']];
+$('#tiles').innerHTML=TILES.map(([l,k,bg,fg,url])=>{const inner=`<span class="ic">${icon(k,18)}</span>${l}${url==='#map'?'':' ↗'}`;const st=`background:${bg};color:${fg||'var(--ink)'}`;
+  return url==='#map'?`<button class="tile" style="${st}" data-go="map">${inner}</button>`:`<a class="tile" href="${url}" target="_blank" rel="noopener" style="${st}">${inner}</a>`;}).join('');
+// 待辦：預設內容跟課表上的課對應（課名 · 要做的事）
+let TODOS=load('ncku-todos-v2',[
+  {id:1,t:'微積分 · 第 12 章習題',d:'12/28',done:false},
+  {id:2,t:'基本設計 · 期末模型',d:'12/29',done:false},
+  {id:3,t:'數位人文 · 策展企劃書',d:'12/28',done:false},
+  {id:4,t:'繳交宿舍費',d:'12/24',done:false},
+  {id:5,t:'冰山理論 · 第 3 週反思心得',d:'',done:true}]);
+function drawTodos(){const left=TODOS.filter(t=>!t.done).length;$('#todo-count').textContent=left+' 項未完成';$('#stat-todos').textContent=left;
+  $('#todos').innerHTML=TODOS.length?TODOS.map(t=>`<div class="list-row"><button class="check ${t.done?'done':''}" data-todo="${t.id}" aria-label="${t.done?'取消完成':'完成'} ${esc(t.t)}"></button><span class="grow ${t.done?'done-text':''}">${esc(t.t)}</span><span class="sub">${esc(t.d)}</span><button class="muted" data-deltodo="${t.id}" aria-label="刪除 ${esc(t.t)}">×</button></div>`).join(''):'<p class="empty">沒有待辦，太棒了</p>';}
+$('#todos').addEventListener('click',e=>{const c=e.target.closest('[data-todo]');if(c){const t=TODOS.find(x=>x.id==c.dataset.todo);t.done=!t.done;save('ncku-todos-v2',TODOS);drawTodos();return;}const d=e.target.closest('[data-deltodo]');if(d){TODOS=TODOS.filter(x=>x.id!=d.dataset.deltodo);save('ncku-todos-v2',TODOS);drawTodos();}});
+function addTodo(){const v=$('#todo-input').value.trim();if(!v)return;TODOS.unshift({id:Date.now(),t:v,d:'',done:false});$('#todo-input').value='';save('ncku-todos-v2',TODOS);drawTodos();}
+$('#todo-add').onclick=addTodo;$('#todo-input').addEventListener('keydown',e=>{if(e.key==='Enter')addTodo();});
+$('#stat-todo-btn').onclick=()=>{$('#todo-card').scrollIntoView({behavior:'smooth',block:'center'});$('#todo-input').focus();};
+const NEWS=[['公告','114-2 學期選課時程公布','12/17','第一階段選課將於開學前兩週開放，請到成功入口的選課系統查看時程與注意事項。','https://i.ncku.edu.tw/'],
+  ['講座','AI 時代的設計思考｜創新創業講座','12/23','邀請業界設計師分享 AI 工具如何改變產品設計流程，地點：成大創新創業中心。','#remind'],
+  ['公告','圖書館期末考週延長開放','12/16','期末考週期間總圖書館延長開放至凌晨 12 點，三樓開放夜讀區。','#map']];
+$('#news').innerHTML=NEWS.map(([tag,t,d],i)=>`<button class="list-row" style="padding:10px 0;width:100%;text-align:left" data-news="${i}"><span class="tag ${tag==='講座'?'red':''}">${tag}</span><span class="grow">${t}</span><span class="sub">${d}</span>${icon('chevron',16)}</button>`).join('');
+$('#news').addEventListener('click',e=>{const b=e.target.closest('[data-news]');if(!b)return;const [tag,t,d,body,act]=NEWS[+b.dataset.news];
+  const btn=act==='#remind'?'<button class="btn dark" id="news-remind">加到提醒</button>':act==='#map'?'<button class="btn dark" data-go="map" data-close>看圖書館位置</button>':`<a class="btn dark" href="${act}" target="_blank" rel="noopener">前往成功入口 ↗</a>`;
+  info(t,`<p class="sub">${tag} · ${d}</p><p>${body}</p>`,'<button class="btn" data-close>關閉</button>'+btn);});
+document.addEventListener('click',e=>{if(e.target.id==='news-remind'){closeModals();openReminder({title:'AI 時代的設計思考講座',date:'2026-12-23',time:'13:30',cat:'課程',note:'創新創業中心'});}});
+
+/* =========================================================
+   課程評價
+   ========================================================= */
+
+const REVIEWS=[
+  {id:'prog',name:'程式設計',dept:'資訊系',teacher:'王老師',credits:3,type:'必修',ge:false,bars:[4.5,3.5,2.8,4.6],tags:['作業多但有收穫','考試看實作','老師很好問','推薦大一修'],list:[['資工 114 · 匿名',5,'每週都有作業，但助教很認真批改，期末專題做完真的有學到東西。','3 天前'],['電機 113 · 匿名',4,'上課步調偏快，考試是上機實作，平常有練就不會太難。','1 週前']]},
+  {id:'calc',name:'微積分（一）',dept:'數學系',teacher:'陳老師',credits:3,type:'必修',ge:false,bars:[4.2,3.2,3.6,4.0],tags:['小考很多','講義清楚'],list:[['工設 114 · 匿名',4,'小考每兩週一次，跟著講義寫題目就跟得上。','2 天前']]},
+  {id:'phys',name:'普通物理',dept:'物理系',teacher:'林老師',credits:3,type:'必修',ge:false,bars:[4.0,3.0,3.8,3.9],tags:['實驗報告要準時'],list:[['機械 114 · 匿名',4,'實驗課很有趣，報告格式要照老師規定。','5 天前']]},
+  {id:'la',name:'線性代數',dept:'數學系',teacher:'張老師',credits:3,type:'選修',ge:false,bars:[3.4,2.6,4.0,3.2],tags:['考試偏難'],list:[['資工 113 · 匿名',3,'觀念很重要，考前一定要自己整理。','2 週前']]},
+  {id:'design',name:'設計思考',dept:'創產所',teacher:'黃老師',credits:2,type:'通識',ge:true,bars:[4.8,4.4,2.5,4.9],tags:['分組報告','很推'],list:[['工設 113 · 匿名',5,'每週都有工作坊，可以認識不同系的人。','4 天前']]},
+  {id:'eng',name:'英文（一）',dept:'外語中心',teacher:'Smith',credits:2,type:'必修',ge:false,bars:[4.1,3.8,2.9,4.0],tags:['全英文上課'],list:[['化工 114 · 匿名',4,'老師很幽默，口說報告不用太緊張。','1 週前']]},
+  {id:'iceberg',name:'傾聽與對話：冰山理論奇幻之旅',dept:'通識中心',teacher:'',credits:2,type:'通識',ge:true,bars:[4.6,4.3,2.2,4.5],tags:['療癒','反思心得'],list:[['工設 114 · 匿名',5,'上完會更懂得怎麼跟別人聊天，作業是寫心得。','3 天前']]},
+  {id:'dh',name:'數位人文：典藏與策展',dept:'通識中心',teacher:'',credits:2,type:'通識',ge:true,bars:[4.3,4.0,3.0,4.2],tags:['做展覽','分組'],list:[['歷史 113 · 匿名',4,'期末真的要策一個小展，很有成就感。','1 週前']]}];
+const BAR_LABELS=['內容充實','給分甜度','作業負擔','推薦程度'];
+const RV=load('ncku-reviews',{fav:['prog'],mine:{}});const saveRV=()=>save('ncku-reviews',RV);
+let rvFilter='top',rvSel='prog',newStars=0;
+function rvAll(r){return r.list.concat((RV.mine[r.id]||[]).map(m=>[m.who,m.stars,m.text,m.when]));}
+function rvScore(r){const s=rvAll(r).map(x=>x[1]);const base=r.bars[3];return s.length?(base*3+s.reduce((a,b)=>a+b,0))/(3+s.length):base;}
+const starStr=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
+function drawReviews(){const q=$('#rv-search').value.trim().toLowerCase();let list=REVIEWS.filter(r=>!q||(r.name+r.dept+r.teacher+r.tags.join('')).toLowerCase().includes(q));
+  if(rvFilter==='fav')list=list.filter(r=>RV.fav.includes(r.id));if(rvFilter==='ge')list=list.filter(r=>r.ge);if(rvFilter==='top')list=list.slice().sort((a,b)=>rvScore(b)-rvScore(a));
+  if(list.length&&!list.some(r=>r.id===rvSel))rvSel=list[0].id;
+  $('#course-list').innerHTML=list.length?list.map((r,i)=>`<button class="rv-item ${r.id===rvSel?'on':''}" data-rv="${r.id}"><span class="avatar" style="background:${['var(--red)','var(--p1)','var(--p2)','var(--p3)'][i%4]}"></span><span class="grow"><b style="font-size:15px;display:block">${esc(r.name)}${RV.fav.includes(r.id)?' ★':''}</b><span class="sub">${esc(r.dept)}${r.teacher?' · '+esc(r.teacher):''}</span><span class="stars" style="display:block">${starStr(rvScore(r))} ${rvScore(r).toFixed(1)}</span></span></button>`).join(''):'<p class="empty">找不到符合的課程</p>';
+  const r=REVIEWS.find(x=>x.id===rvSel);if(!r||!list.length){$('#rv-detail').innerHTML='<p class="empty">換個關鍵字或分類看看</p>';return;}
+  const all=rvAll(r),fav=RV.fav.includes(r.id);
+  $('#rv-detail').innerHTML=`<div class="card-head" style="align-items:flex-start"><div><h2 style="font-size:24px">${esc(r.name)}</h2><p class="muted">${esc(r.dept)}${r.teacher?' · '+esc(r.teacher):''} · ${r.credits} 學分 · ${r.type}</p></div><button class="icon-btn" id="rv-fav" style="background:${fav?'var(--red)':'var(--p1)'};color:${fav?'var(--on-red)':'var(--ink)'}" aria-pressed="${fav}" aria-label="${fav?'取消收藏':'收藏'}">${icon('star')}</button></div>
+  <div class="score"><div><div class="big">${rvScore(r).toFixed(1)}</div><div class="stars">${starStr(rvScore(r))}</div><div class="sub">${all.length+120} 則評價</div></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:180px">${r.bars.map((v,i)=>`<div class="list-row" style="gap:10px"><span style="font-size:12px;width:56px">${BAR_LABELS[i]}</span><span class="bar"><i style="width:${v/5*100}%;background:${['var(--red)','var(--p2)','var(--p3)','var(--ink)'][i]}"></i></span><b style="font-size:12px">${v.toFixed(1)}</b></div>`).join('')}</div></div>
+  <div class="chips">${r.tags.map(t=>`<button class="chip" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+  <h3 style="font-size:17px">最新評價</h3>${all.slice().reverse().map(([w,s,t,d])=>`<div class="review"><div class="card-head"><b style="font-size:13px">${esc(w)}</b><span class="stars">${starStr(s)}</span></div><p style="font-size:14px">${esc(t)}</p><span class="sub">${esc(d)}</span></div>`).join('')}
+  <button class="btn dark" id="rv-write">＋ 寫評價</button>`;}
+$('#rv-search').addEventListener('input',drawReviews);
+$('#rv-filter').addEventListener('click',e=>{const c=e.target.closest('[data-f]');if(!c)return;rvFilter=c.dataset.f;$$('#rv-filter .chip').forEach(x=>x.classList.toggle('on',x===c));drawReviews();});
+$('#course-list').addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(!b)return;rvSel=b.dataset.rv;drawReviews();if(innerWidth<900)$('#rv-detail').scrollIntoView({behavior:'smooth'});});
+$('#rv-detail').addEventListener('click',e=>{if(e.target.closest('#rv-fav')){const i=RV.fav.indexOf(rvSel);if(i>=0)RV.fav.splice(i,1);else RV.fav.push(rvSel);saveRV();drawReviews();toast(i>=0?'已取消收藏':'已加入收藏');}
+  if(e.target.closest('#rv-write')){newStars=0;drawStarPick();$('#w-text').value='';$('#w-error').textContent='';$('#w-heading').textContent='評價「'+REVIEWS.find(x=>x.id===rvSel).name+'」';openModal('review');}
+  const tg=e.target.closest('[data-tag]');if(tg){$('#rv-search').value=tg.dataset.tag;rvFilter='all';$$('#rv-filter .chip').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));drawReviews();}});
+function drawStarPick(){$('#w-stars').innerHTML=[1,2,3,4,5].map(n=>`<button class="${n<=newStars?'on':''}" data-star="${n}" aria-label="${n} 顆星">★</button>`).join('');}
+$('#w-stars').addEventListener('click',e=>{const b=e.target.closest('[data-star]');if(!b)return;newStars=+b.dataset.star;drawStarPick();$('#w-error').textContent='';});
+$('#w-save').onclick=()=>{const t=$('#w-text').value.trim();if(!newStars){$('#w-error').textContent='請先選評分';return;}if(t.length<5){$('#w-error').textContent='心得至少寫 5 個字';return;}
+  (RV.mine[rvSel]=RV.mine[rvSel]||[]).push({who:'你 · '+PROFILE.dept.replace('學系','')+' · 匿名',stars:newStars,text:t,when:'剛剛'});saveRV();closeModals();drawReviews();toast('謝謝你的評價！');};
+
+/* =========================================================
+   動態（貼文 + 想法）
+   ========================================================= */
+
+const STORIES=[['你的限動',0,'var(--p1)','按 ＋ 發一則新動態吧'],['小安',1,'var(--p2)','成功湖的貓今天又出現了 🐱'],['阿凱',1,'var(--p3)','圖書館三樓位子還很多'],['Yuki',1,'var(--p1)','期末模型完成！'],['工設 114',1,'var(--p2)','下週三繪畫課記得帶水彩'],['系學會',2,'var(--p3)','讀書會每晚 7 點'],['鳳凰花社',2,'var(--p1)','社課暫停一次']];
+const DEFAULT_FEED={posts:[
+  {id:'p1',who:'yuki.design',dept:true,meta:'工業設計學系 · 2 小時前',likes:128,liked:true,saved:false,text:'期末模型終於做完了，熬了三個晚上。#基本設計 #工設',img:1,comments:[['小安','好厲害！'],['阿凱','求教學']]},
+  {id:'p2',who:'ncku_id_sa',dept:true,meta:'工設系學會 · 5 小時前',likes:86,liked:false,saved:false,text:'期末週讀書會開跑！每晚 7 點工設系館 2F，零食我們準備。',img:2,comments:[['Yuki','會去！']]},
+  {id:'p3',who:'ncku_lib',dept:false,meta:'成大圖書館 · 昨天',likes:203,liked:false,saved:false,text:'期末考週延長開放到凌晨 12 點，三樓夜讀區已開放。',img:3,comments:[]}],
+ thoughts:[
+  {id:'t1',who:'阿凱',dept:false,time:'15 分',text:'有人知道圖書館期末延長開放到幾點嗎',likes:12,liked:false,reply:{who:'小安',time:'10 分',text:'到凌晨 12 點喔！三樓還有插座位',likes:8}},
+  {id:'t2',who:'匿名工設人',dept:true,time:'1 小時',text:'基礎設計教室的冷氣到底什麼時候會修好',likes:28,liked:false},
+  {id:'t3',who:'小安',dept:false,time:'3 小時',text:'成功湖旁邊的貓今天又出現了，好想摸',likes:56,liked:false},
+  {id:'t4',who:'Yuki',dept:true,time:'昨天',text:'育樂街新開的拉麵店真的值得排隊',likes:34,liked:false},
+  {id:'t5',who:'工設 114',dept:true,time:'昨天',text:'下週三繪畫課要帶水彩，別忘了！',likes:41,liked:false}]};
+let FEED=load('ncku-feed',()=>JSON.parse(JSON.stringify(DEFAULT_FEED)));const saveFeed=()=>save('ncku-feed',FEED);
+let feedFilter='follow',composeType='想法',feedTab='posts';
+const PHOTO={1:`<svg class="post-photo" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" style="stroke:none;background:#E9D7C3"><circle cx="300" cy="90" r="40" fill="#E8834A" opacity=".85"/><path d="M0 220 C80 180 150 210 220 190 C290 170 340 200 400 185 V320 H0Z" fill="#C9A98A"/><path d="M0 262 C100 237 200 272 400 242 V320 H0Z" fill="#8F7A62"/><rect x="150" y="160" width="70" height="90" rx="6" fill="#FBF7EE" stroke="#3E3A34" stroke-width="3"/><rect x="165" y="140" width="40" height="24" rx="4" fill="#C8453B"/></svg>`,
+ 2:`<svg class="post-photo" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" style="stroke:none;background:#DCE3D3"><rect x="40" y="70" width="140" height="180" rx="8" fill="#FBF7EE" stroke="#3E3A34" stroke-width="3"/><rect x="60" y="94" width="100" height="10" rx="5" fill="#C8453B"/><rect x="60" y="118" width="80" height="8" rx="4" fill="#857B6C"/><rect x="60" y="136" width="90" height="8" rx="4" fill="#857B6C"/><circle cx="290" cy="160" r="70" fill="#E6C2AE"/></svg>`,
+ 3:`<svg class="post-photo" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" style="stroke:none;background:#E6C2AE"><rect x="60" y="90" width="280" height="180" fill="#FBF7EE" stroke="#3E3A34" stroke-width="3"/><path d="M60 90 L200 40 L340 90" fill="#C8453B" stroke="#3E3A34" stroke-width="3"/><rect x="180" y="190" width="40" height="80" fill="#C9CDB8" stroke="#3E3A34" stroke-width="3"/><rect x="90" y="120" width="50" height="40" fill="#E8DCC0"/><rect x="260" y="120" width="50" height="40" fill="#E8DCC0"/></svg>`};
+function feedSort(arr){let a=arr.slice();if(feedFilter==='dept')a=a.filter(x=>x.dept);if(feedFilter==='hot')a.sort((x,y)=>y.likes-x.likes);return a;}
+function thoughtHTML(t,wide){const r=t.reply;const one=(x,id,thread,reply)=>`<div class="thought" style="${thread?'border-bottom:none':''}"><div class="lcol"><span class="avatar" style="width:36px;height:36px;background:${x.mine?'var(--p1)':['var(--p2)','var(--p3)','var(--p1)'][x.who.length%3]}"></span>${thread?'<span class="line"></span>':''}</div><div class="body"><div class="card-head"><span><b style="font-size:14px">${esc(x.who)}</b> <span class="sub">${esc(x.time)}</span></span>${x.mine&&!reply?`<button class="muted" data-del-thought="${id}" aria-label="刪除">×</button>`:''}</div><p style="font-size:${wide?16:15}px;overflow-wrap:anywhere">${esc(x.text)}</p>${reply?'':`<div class="meta"><button class="${x.liked?'liked':''}" data-like-thought="${id}" aria-pressed="${!!x.liked}">${icon('heart',18)}${x.likes}</button><button data-reply="${esc(x.who)}">${icon('comment',18)}回覆</button><button data-repost="${id}">${icon('repost',18)}</button><button data-share>${icon('send',18)}</button></div>`}</div></div>`;
+  return one(t,t.id,!!r,false)+(r?one(r,t.id+'r',false,true):'');}
+function drawFeed(){const posts=feedSort(FEED.posts),thoughts=feedSort(FEED.thoughts);
+  $('#posts').innerHTML=posts.length?posts.map(p=>`<article class="post"><div class="post-head"><span class="avatar" style="width:36px;height:36px;border:3px solid var(--red);background:var(--p2)"></span><div class="grow"><b style="font-size:14px">${esc(p.who)}</b><div class="sub">${esc(p.meta)}</div></div>${p.mine?`<button class="muted" data-del-post="${p.id}" aria-label="刪除貼文">×</button>`:''}</div>${p.img?PHOTO[p.img]:`<div class="post-text">${esc(p.text)}</div>`}<div class="post-actions"><div><button class="${p.liked?'liked':''}" data-like-post="${p.id}" aria-label="按讚" aria-pressed="${p.liked}">${icon('heart',24)}</button><button data-toggle-comments="${p.id}" aria-label="留言">${icon('comment',24)}</button><button data-share aria-label="分享">${icon('send',24)}</button></div><button class="${p.saved?'liked':''}" data-save-post="${p.id}" aria-label="收藏" aria-pressed="${p.saved}">${icon('bookmark',24)}</button></div><div class="post-body"><b>${p.likes} 個讚</b>${p.img?`<p><b>${esc(p.who)}</b>　${esc(p.text)}</p>`:''}<button class="sub" style="text-align:left" data-toggle-comments="${p.id}">${p.comments.length?`查看全部 ${p.comments.length} 則留言`:'留下第一則留言'}</button>
+    <div class="comments" id="cm-${p.id}">${p.comments.map(([w,t])=>`<p style="font-size:13px"><b>${esc(w)}</b>　${esc(t)}</p>`).join('')}<div class="inline-add"><input placeholder="留言……" data-comment-input="${p.id}" aria-label="留言"><button class="chip" data-comment-send="${p.id}">送出</button></div></div></div></article>`).join(''):'<p class="empty">這個分類還沒有貼文</p>';
+  $('#thoughts-full').innerHTML=thoughts.map(t=>thoughtHTML(t,true)).join('')||'<p class="empty">這個分類還沒有想法</p>';}
+function setFeedTab(tab){feedTab=tab;$$('#feed-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$('#tab-posts').style.display=tab==='posts'?'':'none';$('#tab-thoughts').style.display=tab==='thoughts'?'flex':'none';}
+$('#feed-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setFeedTab(b.dataset.tab);});
+$('#feed-filter').addEventListener('click',e=>{const c=e.target.closest('[data-f]');if(!c)return;feedFilter=c.dataset.f;$$('#feed-filter .chip').forEach(x=>x.classList.toggle('on',x===c));drawFeed();});
+$('#page-feed').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.likePost){const p=FEED.posts.find(x=>x.id===d.likePost);p.liked=!p.liked;p.likes+=p.liked?1:-1;saveFeed();drawFeed();}
+  else if(d.savePost){const p=FEED.posts.find(x=>x.id===d.savePost);p.saved=!p.saved;saveFeed();drawFeed();toast(p.saved?'已收藏':'已取消收藏');}
+  else if(d.toggleComments){$('#cm-'+d.toggleComments).classList.toggle('open');}
+  else if(d.commentSend){const inp=$(`[data-comment-input="${d.commentSend}"]`);const v=inp.value.trim();if(!v)return;FEED.posts.find(x=>x.id===d.commentSend).comments.push([PROFILE.name,v]);saveFeed();drawFeed();$('#cm-'+d.commentSend).classList.add('open');}
+  else if(d.likeThought){const x=FEED.thoughts.find(y=>y.id===d.likeThought);x.liked=!x.liked;x.likes+=x.liked?1:-1;saveFeed();drawFeed();}
+  else if(d.reply!==undefined){openCompose('想法','@'+d.reply+' ');}
+  else if(d.repost){const x=FEED.thoughts.find(y=>y.id===d.repost);openCompose('想法','轉發 '+x.who+'：「'+x.text+'」 ');}
+  else if(d.share!==undefined){navigator.clipboard?.writeText(location.href).catch(()=>{});toast('連結已複製，可以貼給朋友');}
+  else if(d.delPost){askConfirm('刪除這則貼文？',()=>{FEED.posts=FEED.posts.filter(x=>x.id!==d.delPost);saveFeed();drawFeed();toast('已刪除');});}
+  else if(d.delThought){askConfirm('刪除這則想法？',()=>{FEED.thoughts=FEED.thoughts.filter(x=>x.id!==d.delThought);saveFeed();drawFeed();toast('已刪除');});}
+  else if(d.compose!==undefined){openCompose(d.compose||(feedTab==='posts'?'貼文':'想法'),'');}});
+$('#page-feed').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.commentInput)$(`[data-comment-send="${e.target.dataset.commentInput}"]`).click();});
+function openCompose(type,text){composeType=type;$$('#p-type button').forEach(b=>b.classList.toggle('on',b.dataset.val===type));$('#p-text').value=text||'';$('#p-text').placeholder=type==='貼文'?'寫點什麼，會做成一張圖卡……（Shift+Enter 換行）':'分享一下今天的想法……（Shift+Enter 換行）';$('#p-error').textContent='';openModal('compose');setTimeout(()=>{const t=$('#p-text');t.focus();t.setSelectionRange(t.value.length,t.value.length);},50);}
+$('#p-type').addEventListener('click',e=>{const b=e.target.closest('[data-val]');if(!b)return;composeType=b.dataset.val;$$('#p-type button').forEach(x=>x.classList.toggle('on',x===b));$('#p-text').placeholder=composeType==='貼文'?'寫點什麼，會做成一張圖卡……（Shift+Enter 換行）':'分享一下今天的想法……（Shift+Enter 換行）';});
+$('#p-publish').onclick=()=>{const v=$('#p-text').value.trim();if(!v){$('#p-error').textContent='先寫點內容再發布';return;}
+  if(composeType==='貼文'){FEED.posts.unshift({id:'p'+Date.now(),who:PROFILE.name,dept:true,mine:true,meta:PROFILE.dept+' · 剛剛',likes:0,liked:false,saved:false,text:v,img:0,comments:[]});setFeedTab('posts');}
+  else{FEED.thoughts.unshift({id:'t'+Date.now(),who:PROFILE.name,dept:true,mine:true,time:'剛剛',text:v,likes:0,liked:false});setFeedTab('thoughts');}
+  saveFeed();drawFeed();closeModals();toast('已發布');};
+
+/* =========================================================
+   地圖
+   ========================================================= */
+// 地點：[名稱, 分類, 說明, 營業/開放, 距離]　搜尋用名稱+說明
+
+const PLACES=[
+  ['阿明牛肉湯','美食','台式牛肉湯，早上就開，湯頭清甜。','06:00–13:00','步行 4 分鐘'],
+  ['育樂街咖哩','美食','日式咖哩飯，學生價，份量大。','11:00–20:30','步行 6 分鐘'],
+  ['勝利早點','美食','早午餐、蛋餅、鐵板麵。','06:00–11:00','步行 3 分鐘'],
+  ['成大麵包坊','美食','校內麵包店，下午有現烤麵包。','08:00–18:00','校內'],
+  ['育樂街拉麵','美食','新開的拉麵店，晚餐要排隊。','11:30–21:00','步行 7 分鐘'],
+  ['工業設計學系館','系館','工設系上課、工作室與模型工廠。','07:00–22:00','光復校區'],
+  ['資訊大樓（格致大講堂）','系館','通識講座常在格致大講堂。','07:00–22:00','光復校區'],
+  ['數學系館','系館','數學系辦公室與大教室。','07:00–22:00','光復校區'],
+  ['物理系館','系館','普通物理實驗在這裡。','07:00–22:00','光復校區'],
+  ['管理學院（工管系館）','系館','工管系館 61104 教室。','07:00–22:00','光復校區'],
+  ['綜合體育館','系館','游泳池、體育課、健身房。','06:00–22:00','光復校區'],
+  ['光復宿舍','宿舍','大一男生宿舍區。','24 小時','光復校區'],
+  ['勝利宿舍','宿舍','大學部女生宿舍區。','24 小時','勝利校區'],
+  ['敬業宿舍','宿舍','研究生與大學部宿舍。','24 小時','敬業校區'],
+  ['成功大學圖書館','圖書館','總圖書館，期末考週延長開放。','08:00–24:00','光復校區'],
+  ['成大醫學院圖書分館','圖書館','醫學院分館，安靜好讀書。','08:00–22:00','成杏校區']];
+const CAT_ICON={'美食':'food','系館':'building','宿舍':'bed','圖書館':'book'};
+const CAT_BG={'美食':'var(--red)','系館':'var(--p1)','宿舍':'var(--p2)','圖書館':'var(--p3)'};
+let mapCat='美食',mapSel=null;
+// 地圖：用 Google 地圖的嵌入網址；右下角另外放一個「在 Google 地圖開啟」，萬一嵌入被擋還是能用
+function setMap(q){$('#map-iframe').src='https://www.google.com/maps?q='+encodeURIComponent(q)+'&z=17&hl=zh-TW&output=embed';$('#map-open').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
+function drawPlaces(){const q=$('#map-search').value.trim();const list=PLACES.filter(p=>q?(p[0]+p[1]+p[2]).includes(q):p[1]===mapCat);
+  $('#places').innerHTML=list.length?list.map(p=>{const on=p[0]===mapSel;const open=isOpen(p[3]);return `<button class="place ${on?'on':''}" data-place="${esc(p[0])}"><span class="thumb" style="background:${CAT_BG[p[1]]};color:${p[1]==='美食'?'var(--on-red)':'var(--ink)'}">${icon(CAT_ICON[p[1]],20)}</span><span class="grow"><b style="font-size:15px;display:block">${esc(p[0])}</b><span class="sub">${p[1]} · ${p[4]}</span><b style="display:block;font-size:11px;color:${open?'var(--ink)':'var(--muted)'}">${open?'營業中':'休息中'} · ${p[3]}</b></span>${icon('chevron',16)}</button>${on?`<div class="place-detail"><p style="font-size:14px">${esc(p[2])}</p><div class="chips"><a class="chip" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p[0]+' 台南')}" target="_blank" rel="noopener">${icon('nav',14)} 導航 ↗</a>${p[1]==='美食'?'<button class="chip" data-go="wheel">加入轉盤選項</button>':''}<button class="chip" data-remind-place="${esc(p[0])}">提醒我去</button></div></div>`:''}`;}).join(''):`<p class="empty">找不到「${esc(q)}」，換個關鍵字試試</p>`;}
+function isOpen(range){if(range.startsWith('24'))return true;const [a,b]=range.split('–');const n=nowHM();return n>=a&&n<(b==='24:00'?'24:01':b);}
+$('#map-search').addEventListener('input',drawPlaces);
+$('#map-filter').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;mapCat=c.dataset.c;$('#map-search').value='';$$('#map-filter .chip').forEach(x=>x.classList.toggle('on',x===c));mapSel=null;drawPlaces();});
+$('#places').addEventListener('click',e=>{const r=e.target.closest('[data-remind-place]');if(r){openReminder({title:'去 '+r.dataset.remindPlace,cat:'生活',time:'12:00'});return;}
+  const w=e.target.closest('[data-go="wheel"]');if(w&&mapSel){const o=W.food.options;const short=mapSel.replace(/(湯|飯|館)$/,'$1');if(!o.includes(short)&&o.length<12){o.push(short);saveWheel();}W.mode='food';saveWheel();drawMode();return;}
+  const b=e.target.closest('[data-place]');if(!b)return;mapSel=mapSel===b.dataset.place?null:b.dataset.place;if(mapSel)setMap(mapSel+' 台南市');drawPlaces();});
+setMap('國立成功大學');
+
+/* =========================================================
+   記帳
+   ========================================================= */
+const MCATS=[['吃飯','var(--red)'],['交通','var(--p1)'],['娛樂','var(--p2)'],['學習','var(--p3)'],['醫療','var(--ink)'],['其他','var(--surface-2)']];
+const catColor=c=>(MCATS.find(x=>x[0]===c)||MCATS[5])[1];
+const onDark=c=>c==='var(--red)'||c==='var(--ink)';
+function seedRecords(){const t=todayISO();const r=(d,cat,name,amt)=>({id:Math.random().toString(36).slice(2),date:addDays(t,d),cat,name,amt});
+  return [r(0,'吃飯','午餐 · 阿明牛肉湯',120),r(0,'交通','公車儲值',200),r(0,'吃飯','手搖飲',55),r(-1,'學習','影印講義',40),r(-1,'吃飯','晚餐 · 育樂街咖哩',130),r(-1,'娛樂','電影票',280),r(-2,'吃飯','早餐 · 勝利早點',60),r(-3,'醫療','掛號費',150),r(-4,'吃飯','拉麵',210),r(-5,'學習','模型材料',650),r(-6,'交通','高鐵回家',700),r(-9,'吃飯','聚餐',450)];}
+let RECORDS=load('ncku-records',seedRecords);let BUDGET=load('ncku-budget',12000);
+const saveRec=()=>save('ncku-records',RECORDS);
+let mRange='month',mCat='全部',editingRec=null;
+$('#money-filter').innerHTML=['全部',...MCATS.map(c=>c[0])].map((c,i)=>`<button class="chip ${i===0?'on':''}" data-mc="${c}">${c}</button>`).join('');
+$('#m-cat').innerHTML=MCATS.map(([c],i)=>`<button class="chip ${i===0?'on':''}" data-val="${c}">${c}</button>`).join('');
+function inRange(r){const t=todayISO();if(mRange==='week')return r.date>addDays(t,-7)&&r.date<=t;return r.date.slice(0,7)===t.slice(0,7);}
+function drawMoney(){const t=todayISO(),now=new Date();const period=RECORDS.filter(inRange);const spent=period.reduce((s,r)=>s+r.amt,0);
+  const daysInMonth=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),day=now.getDate();
+  const budget=mRange==='week'?BUDGET/daysInMonth*7:BUDGET;
+  $('#money-period').textContent=mRange==='month'?`${now.getFullYear()} 年 ${now.getMonth()+1} 月`:`${md(addDays(t,-6))} – ${md(t)}`;
+  $('#sum-label').textContent=mRange==='month'?'本月支出':'這 7 天支出';$('#sum-amt').textContent=money(spent);$('#sum-budget').textContent=(mRange==='month'?'預算 ':'週預算約 ')+money(budget);
+  const left=budget-spent;$('#sum-left').textContent=left>=0?'剩 '+money(left):'超支 '+money(-left);$('#sum-track').style.width=Math.min(100,spent/budget*100)+'%';
+  $('#sum-note').textContent=`已使用 ${Math.round(spent/budget*100)}% · 平均每日 ${money(spent/(mRange==='month'?day:7))}${mRange==='month'?` · 距月底 ${daysInMonth-day} 天`:''} · 點這裡改預算`;
+  const shown=period.filter(r=>mCat==='全部'||r.cat===mCat).sort((a,b)=>b.date.localeCompare(a.date));
+  const groups={};shown.forEach(r=>(groups[r.date]=groups[r.date]||[]).push(r));
+  const label=d=>d===t?'今天 '+md(d):d===addDays(t,-1)?'昨天 '+md(d):md(d)+' 週'+WD[parseISO(d).getDay()];
+  $('#records').innerHTML=shown.length?Object.entries(groups).map(([d,rs])=>`<div class="card-head" style="padding:6px 4px 0"><b class="muted">${label(d)}</b><b class="muted">- ${money(rs.reduce((s,r)=>s+r.amt,0))}</b></div>`+rs.map(r=>`<button class="rec" data-rec="${r.id}"><span class="ic" style="background:${catColor(r.cat)};color:${onDark(catColor(r.cat))?'var(--surface)':'var(--ink)'}">${r.cat[0]}</span><span class="grow"><span style="font-size:15px;display:block">${esc(r.name)}</span><span class="sub">${r.cat}</span></span><b>- ${money(r.amt)}</b></button>`).join('')).join(''):`<p class="empty">${mCat==='全部'?'這段時間還沒有記帳，按右上角 ＋ 記一筆':'「'+mCat+'」這段時間沒有支出'}</p>`;
+  const byCat=MCATS.map(([c,col])=>[c,period.filter(r=>r.cat===c).reduce((s,r)=>s+r.amt,0),col]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);const max=byCat[0]?byCat[0][1]:1;
+  $('#cats').innerHTML=byCat.length?byCat.map(([c,v,col])=>`<button style="text-align:left" data-mc="${c}"><div class="card-head"><span style="font-size:13px">${c}</span><span class="sub">${money(v)} · ${Math.round(v/spent*100)}%</span></div><div class="bar" style="background:var(--surface-2);margin-top:5px"><i style="width:${v/max*100}%;background:${col}"></i></div></button>`).join(''):'<p class="empty">還沒有資料</p>';
+  const days=[...Array(7)].map((_,i)=>addDays(t,i-6));const vals=days.map(d=>RECORDS.filter(r=>r.date===d).reduce((s,r)=>s+r.amt,0));const vmax=Math.max(1,...vals);
+  $('#week').innerHTML=days.map((d,i)=>`<div title="${md(d)} ${money(vals[i])}"><span style="font-size:10px">${vals[i]?Math.round(vals[i]):''}</span><i style="height:${Math.round(vals[i]/vmax*110)}px;background:${i===6?'var(--ink)':['var(--red)','var(--p1)','var(--p2)','var(--p3)'][i%4]}"></i>${WD[parseISO(d).getDay()]}</div>`).join('');}
+$('#money-range').addEventListener('click',e=>{const c=e.target.closest('[data-r]');if(!c)return;mRange=c.dataset.r;$$('#money-range .chip').forEach(x=>x.classList.toggle('on',x===c));drawMoney();});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-mc]');if(!c||!c.closest('#page-money'))return;mCat=c.dataset.mc;$$('#money-filter .chip').forEach(x=>x.classList.toggle('on',x.dataset.mc===mCat));drawMoney();});
+function openRecord(id){editingRec=id||null;const r=id?RECORDS.find(x=>x.id===id):null;$('#m-heading').textContent=r?'編輯這筆':'記一筆';$('#m-amt').value=r?r.amt:'';$('#m-name').value=r?r.name:'';$('#m-date').value=r?r.date:todayISO();setOne('#m-cat',r?r.cat:(mCat!=='全部'?mCat:'吃飯'));$('#m-delete').style.display=r?'':'none';$('#m-error').textContent='';openModal('record');setTimeout(()=>$('#m-amt').focus(),50);}
+$('#add-record').onclick=()=>openRecord();
+$('#records').addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(b)openRecord(b.dataset.rec);});
+$('#m-save').onclick=()=>{const amt=Math.round(+$('#m-amt').value),date=$('#m-date').value;const cat=getOne('#m-cat');const name=$('#m-name').value.trim()||cat;
+  if(!amt||amt<=0){$('#m-error').textContent='請輸入大於 0 的金額';return;}if(!date){$('#m-error').textContent='請選日期';return;}
+  if(editingRec)Object.assign(RECORDS.find(x=>x.id===editingRec),{amt,date,cat,name});else RECORDS.push({id:Math.random().toString(36).slice(2),amt,date,cat,name});
+  saveRec();drawMoney();closeModals();toast((editingRec?'已更新：':'已記帳：')+name+' '+money(amt));};
+$('#m-delete').onclick=()=>askConfirm('刪除這筆記帳？',()=>{RECORDS=RECORDS.filter(x=>x.id!==editingRec);saveRec();drawMoney();closeModals();toast('已刪除');});
+$('#budget-btn').onclick=()=>{$('#b-amt').value=BUDGET;$('#b-error').textContent='';openModal('budget');setTimeout(()=>$('#b-amt').focus(),50);};
+$('#b-save').onclick=()=>{const v=Math.round(+$('#b-amt').value);if(!v||v<=0){$('#b-error').textContent='請輸入大於 0 的金額';return;}BUDGET=v;save('ncku-budget',BUDGET);drawMoney();closeModals();toast('每月預算改成 '+money(v));};
+
+/* =========================================================
+   轉盤
+   ========================================================= */
+const WHEEL_DEFAULTS={food:{desc:'轉盤幫你做決定',options:['牛肉湯','咖哩飯','拉麵','便當','滷味','麥當勞'],recent:[]},custom:{title:'',desc:'自己決定轉盤主題和選項',options:['念書','去健身','追劇','早點睡'],recent:[]}};
+const W=load('ncku-wheel-v1',()=>({mode:'food',exclude:true,food:JSON.parse(JSON.stringify(WHEEL_DEFAULTS.food)),custom:JSON.parse(JSON.stringify(WHEEL_DEFAULTS.custom))}));
+function saveWheel(){save('ncku-wheel-v1',W);}
+const cur=()=>W[W.mode];
+const SLICE=()=>SET.dark?['#E0655B','#4A4130','#5C4237','#3D4636']:['#C8453B','#E8DCC0','#E6C2AE','#C9CDB8'];
+const sliceColor=(k,N)=>{const s=SLICE();return (k===N-1&&N>1&&k%4===0)?s[2]:s[k%4];};
+let wheelRot=0,spinning=false;
+function drawWheel(){const opts=cur().options,R=170,cx=180,cy=180,N=opts.length,ink=SET.dark?'#EDE6D8':'#3E3A34';let s='';
+  opts.forEach((o,k)=>{const a0=k/N*2*Math.PI-Math.PI/2,a1=(k+1)/N*2*Math.PI-Math.PI/2,am=(a0+a1)/2,col=sliceColor(k,N),label=o.length>5?o.slice(0,5)+'…':o;
+    s+=`<path d="M${cx} ${cy} L${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)} A${R} ${R} 0 ${N<=2?1:0} 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} Z" fill="${col}" stroke="${ink}" stroke-width="2.5"/><text x="${cx+R*.62*Math.cos(am)}" y="${cy+R*.62*Math.sin(am)+6}" text-anchor="middle" font-size="16" font-weight="700" fill="${k%4===0&&!(k===N-1&&N>1)?'#fff':ink}" stroke="none" style="font-family:var(--font)">${esc(label)}</text>`;});
+  $('#wheel').innerHTML=s;
+  $('#options').innerHTML=opts.map((o,k)=>`<div class="list-row" style="padding:9px 12px;background:var(--surface-2);border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:${sliceColor(k,N)};border:1px solid var(--ink);flex:none"></span><span class="grow">${esc(o)}</span><button class="muted" data-del="${k}" aria-label="刪除 ${esc(o)}">×</button></div>`).join('');$('#opt-count').textContent=N+' 個';}
+function drawRecent(){const r=cur().recent;$('#recent').innerHTML=r.length?r.map(([n,t],i)=>`<div class="list-row"><span class="grow" style="${i===0?'font-weight:700':''}">${esc(n)}</span><span class="sub">${esc(t)}</span></div>`).join(''):'<p class="sub">還沒有轉過，按「開始轉動」試試看</p>';}
+function subFor(name){if(W.mode!=='food')return'就這麼決定了！';const p=PLACES.find(x=>x[1]==='美食'&&(x[0].includes(name)||name.includes(x[0].slice(0,2))));return p?p[0]+' · '+p[4]:'就決定是你了';}
+function drawMode(){const food=W.mode==='food';$$('#wheel-modes .chip').forEach(b=>{const on=b.dataset.mode===W.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  $('#wheel-title').style.display=food?'':'none';$('#wheel-title-input').style.display=food?'none':'';$('#wheel-title-input').value=W.custom.title;$('#wheel-desc').textContent=cur().desc;
+  $('#exclude-label').textContent=food?'排除最近吃過的':'排除最近轉到的';$('#exclude-recent').classList.toggle('on',W.exclude);
+  const last=cur().recent[0];$('#wheel-result').textContent=last?last[0]+'！':'還沒轉';$('#wheel-sub').textContent=last?subFor(last[0]):'按下面的按鈕開始';drawWheel();drawRecent();}
+$('#wheel-modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b||spinning)return;W.mode=b.dataset.mode;saveWheel();drawMode();});
+$('#wheel-title-input').addEventListener('input',e=>{W.custom.title=e.target.value;saveWheel();});
+$('#exclude-recent').addEventListener('click',()=>setTimeout(()=>{W.exclude=$('#exclude-recent').classList.contains('on');saveWheel();},0));
+$('#clear-recent').onclick=()=>{cur().recent=[];saveWheel();drawRecent();};
+$('#options').addEventListener('click',e=>{const k=e.target.dataset.del;if(k==null||spinning)return;if(cur().options.length<=2){toast('至少要留 2 個選項');return;}cur().options.splice(+k,1);saveWheel();drawWheel();});
+function addOption(){const v=$('#new-opt').value.trim();if(!v||spinning)return;if(cur().options.includes(v)){$('#new-opt').value='';return;}if(cur().options.length>=12){toast('最多 12 個選項');return;}cur().options.push(v);$('#new-opt').value='';saveWheel();drawWheel();}
+$('#add-opt').onclick=addOption;$('#new-opt').addEventListener('keydown',e=>{if(e.key==='Enter')addOption();});
+$('#eat-btn').addEventListener('click',()=>{if(spinning)return;W.mode='food';saveWheel();drawMode();});
+$('#spin').onclick=()=>{if(spinning)return;const opts=cur().options,N=opts.length;let pool=opts.map((o,i)=>i);
+  if(W.exclude){const rn=cur().recent.slice(0,3).map(r=>r[0]);const left=pool.filter(i=>!rn.includes(opts[i]));if(left.length)pool=left;}
+  const pick=pool[Math.floor(Math.random()*pool.length)];const target=(360-((pick+.5)/N*360))%360;
+  wheelRot+=1440+((target-wheelRot%360)+360)%360;$('#wheel').style.transform=`rotate(${wheelRot}deg)`;spinning=true;$('#spin').textContent='轉動中…';
+  setTimeout(()=>{const name=opts[pick];$('#wheel-result').textContent=name+'！';$('#wheel-sub').textContent=subFor(name);cur().recent.unshift([name,'今天 '+nowHM()]);cur().recent=cur().recent.slice(0,5);saveWheel();drawRecent();spinning=false;$('#spin').textContent='再轉一次';},3600);};
+
+/* =========================================================
+   提醒（時間到會通知；頁面要開著）
+   ========================================================= */
+const CAT_COLOR={'課程':'var(--p3)','作業':'var(--red)','繳費':'var(--p1)','生活':'var(--p2)'};
+const REPEAT_LABEL={none:'不重複',daily:'每天',weekly:'每週',monthly:'每月'};
+function seedReminders(){const t=todayISO();return [
+  {id:1,title:'起床，帶學生證',date:t,time:'08:00',repeat:'daily',cat:'生活',note:'',on:true},
+  {id:2,title:'基本設計 帶模型材料',date:'2026-12-22',time:'12:50',repeat:'weekly',cat:'課程',note:'工設系館',on:true},
+  {id:3,title:'微積分 第 12 章習題',date:t,time:'21:00',repeat:'none',cat:'作業',note:'12/28 交',on:true},
+  {id:8,title:'數位人文 策展企劃書截止',date:'2026-12-28',time:'23:59',repeat:'none',cat:'作業',note:'Moodle',on:true},
+  {id:4,title:'該睡覺了',date:t,time:'23:30',repeat:'daily',cat:'生活',note:'',on:true},
+  {id:5,title:'繳交宿舍費',date:'2026-12-23',time:'20:00',repeat:'none',cat:'繳費',note:'12/24 截止',on:true},
+  {id:6,title:'圖書館還書',date:'2026-12-28',time:'12:00',repeat:'none',cat:'生活',note:'3 本',on:true},
+  {id:7,title:'期末考複習',date:'2026-12-29',time:'21:00',repeat:'daily',cat:'課程',note:'1/5 期末考週',on:true}];}
+let REMS=load('ncku-reminders-v2',seedReminders);const saveRems=()=>save('ncku-reminders-v2',REMS);
+const OPT=load('ncku-reminder-options-v1',{push:true,alarm:false,sync:true,quiet:true});const saveOpt=()=>save('ncku-reminder-options-v1',OPT);
+function occursOn(r,d){const start=parseISO(r.date);if(d<start)return false;if(r.repeat==='none')return isoOf(d)===r.date;if(r.repeat==='daily')return true;if(r.repeat==='weekly')return d.getDay()===start.getDay();if(r.repeat==='monthly')return d.getDate()===start.getDate();return false;}
+function nextDate(r,fromISO){const from=parseISO(fromISO||todayISO()),start=parseISO(r.date);if(r.repeat==='none')return start>=from?r.date:null;let d=start>from?new Date(start):new Date(from);for(let i=0;i<400;i++){if(occursOn(r,d))return isoOf(d);d.setDate(d.getDate()+1);}return null;}
+let remCat='';
+function remRow(r,dateISO,kind){const c=CAT_COLOR[r.cat]||'var(--p1)',past=kind==='past',gone=kind==='today'&&r.time<=nowHM();
+  const tb=kind==='today'?`<span class="t">${r.time}</span>`:`<span class="datebox" style="background:var(--surface);border:1.5px solid var(--ink)">${md(dateISO)}<small>${r.time}</small></span>`;
+  const meta=[r.note,r.repeat!=='none'?REPEAT_LABEL[r.repeat]:'',r.cat].filter(Boolean).join(' · ');
+  return `<div class="reminder ${gone?'gone':''}" data-rid="${r.id}" role="button" tabindex="0" style="${past?'opacity:.6':''}"><span class="vbar" style="background:${c}"></span>${tb}<span class="grow"><b style="font-size:16px;display:block" class="${past?'done-text':''}">${esc(r.title)}</b><span class="sub">${esc(meta)}</span></span>${past?'':`<button class="toggle ${r.on?'on':''}" data-rtoggle="${r.id}" aria-label="開關 ${esc(r.title)}"></button>`}</div>`;}
+function drawReminders(){const t=todayISO();const today=[],later=[],past=[];
+  for(const r of REMS){if(remCat&&r.cat!==remCat)continue;const nd=nextDate(r,t);if(nd===t)today.push(r);else if(nd)later.push([r,nd]);else past.push(r);}
+  today.sort((a,b)=>a.time.localeCompare(b.time));later.sort((a,b)=>(a[1]+a[0].time).localeCompare(b[1]+b[0].time));
+  $('#rem-today-title').textContent='今天 · '+md(t);$('#rem-today-count').textContent=today.length+' 則';$('#rem-later-count').textContent=later.length+' 則';
+  $('#today-reminders').innerHTML=today.length?today.map(r=>remRow(r,t,'today')).join(''):'<p class="empty">今天沒有提醒，按右上角 ＋ 新增一個吧</p>';
+  $('#later-reminders').innerHTML=later.length?later.map(([r,d])=>remRow(r,d,'later')).join(''):'<p class="empty">之後沒有提醒</p>';
+  $('#past-wrap').style.display=past.length?'flex':'none';$('#past-reminders').innerHTML=past.map(r=>remRow(r,r.date,'past')).join('');
+  const all=REMS.filter(r=>nextDate(r,t)===t&&r.on&&r.time>nowHM()).length;$('#rem-sub').textContent=all?`今天還有 ${all} 則`:'今天的提醒都結束了';$('#stat-rem').textContent=all;
+  drawCalendar();}
+const OPT_IDS={push:'#opt-push',alarm:'#opt-alarm',sync:'#opt-sync',quiet:'#opt-quiet'};
+for(const [k,sel] of Object.entries(OPT_IDS)){$(sel).classList.toggle('on',!!OPT[k]);$(sel).addEventListener('click',()=>setTimeout(()=>{OPT[k]=$(sel).classList.contains('on');saveOpt();if(k==='push'&&OPT.push)askPermission();if(k==='sync')drawCalendar();},0));}
+function permText(){if(!('Notification' in window))return'這個瀏覽器不支援系統通知，時間到會在 App 裡跳出提示。';const p=Notification.permission;return p==='granted'?'系統通知：已允許 ✓':p==='denied'?'系統通知：被封鎖了，到瀏覽器網址列左邊的設定打開。':'系統通知：還沒允許，按「測試一下提醒」就會詢問。';}
+function askPermission(){if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(()=>{$('#perm-status').textContent=permText();});}
+$('#perm-status').textContent=permText();
+function beep(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.0001,ctx.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,ctx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+t+.25);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.3);});}catch(e){}}
+const inQuiet=()=>OPT.quiet&&new Date().getHours()<7;
+function fire(title,body){toast('⏰ '+title+(body?'（'+body+'）':''));if(inQuiet())return;if(OPT.push&&'Notification' in window&&Notification.permission==='granted'){try{new Notification('成大 APP',{body:title+(body?'\n'+body:'')});}catch(e){}}if(OPT.alarm)beep();}
+let FIRED=load('ncku-reminder-fired-v1',{});
+function checkDue(){const now=new Date(),t=isoOf(now);const hit=(key,due,title,body)=>{const diff=now-due;if(diff>=0&&diff<120000&&!FIRED[key]){FIRED[key]=1;save('ncku-reminder-fired-v1',FIRED);fire(title,body);return true;}return false;};
+  let changed=false;
+  for(const r of REMS){if(!r.on||!occursOn(r,parseISO(t)))continue;const [h,m]=r.time.split(':').map(Number);if(hit(r.id+'@'+t,new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m),r.time+'　'+r.title,r.note))changed=true;}
+  if(SET.classrem){const td=todayIdx();if(td>=0)for(const c of coursesOn(td)){const [h,m]=courseTime(c)[0].split(':').map(Number);hit('class'+c.id+'@'+t,new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m-10),'10 分鐘後上課：'+c.name,c.room);}}
+  if(changed)drawReminders();drawToday();}
+setInterval(checkDue,15000);
+let editingRem=null;
+function openReminder(pre){pre=pre||{};editingRem=pre.id||null;const r=editingRem?REMS.find(x=>x.id===editingRem):null;
+  $('#r-heading').textContent=r?'編輯提醒':'新增提醒';$('#r-title').value=r?r.title:(pre.title||'');$('#r-date').value=r?r.date:(pre.date||todayISO());$('#r-time').value=r?r.time:(pre.time||'21:00');$('#r-note').value=r?r.note:(pre.note||'');
+  setOne('#r-repeat',r?r.repeat:(pre.repeat||'none'));setOne('#r-cat',r?r.cat:(pre.cat||'作業'));$('#r-error').textContent='';$('#r-delete').style.display=r?'':'none';openModal('reminder');setTimeout(()=>$('#r-title').focus(),50);}
+['#r-title','#r-date','#r-time'].forEach(s=>$(s).addEventListener('input',()=>{$('#r-error').textContent='';}));
+$('#r-save').onclick=()=>{const title=$('#r-title').value.trim(),date=$('#r-date').value,time=$('#r-time').value;
+  if(!title){$('#r-error').textContent='請輸入標題';$('#r-title').focus();return;}if(!date){$('#r-error').textContent='請選擇日期';return;}if(!time){$('#r-error').textContent='請選擇時間';return;}
+  const data={title,date,time,note:$('#r-note').value.trim(),repeat:getOne('#r-repeat'),cat:getOne('#r-cat')};
+  if(editingRem)Object.assign(REMS.find(x=>x.id===editingRem),data);else REMS.push(Object.assign({id:Date.now(),on:true},data));
+  saveRems();drawReminders();closeModals();toast((editingRem?'已更新：':'已新增提醒：')+md(date)+' '+time+'　'+title);if(OPT.push)askPermission();};
+$('#r-delete').onclick=()=>{const r=REMS.find(x=>x.id===editingRem);if(!r)return;askConfirm('刪除提醒「'+r.title+'」？',()=>{REMS=REMS.filter(x=>x.id!==r.id);saveRems();drawReminders();closeModals();toast('已刪除提醒');});};
+document.addEventListener('click',e=>{const tg=e.target.closest('[data-rtoggle]');if(tg){const id=+tg.dataset.rtoggle;setTimeout(()=>{const r=REMS.find(x=>x.id===id);r.on=tg.classList.contains('on');saveRems();drawReminders();},0);return;}
+  const row=e.target.closest('[data-rid]');if(row)openReminder({id:+row.dataset.rid});});
+document.addEventListener('keydown',e=>{const row=e.target.closest&&e.target.closest('[data-rid]');if(row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openReminder({id:+row.dataset.rid});}});
+$('#rem-filter').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(!c)return;remCat=c.dataset.cat;$$('#rem-filter .chip').forEach(x=>x.classList.toggle('on',x===c));drawReminders();});
+$('#rem-add').onclick=()=>openReminder({cat:remCat||'作業'});
+$('#suggest-btn').onclick=()=>openReminder({title:'期末考複習',date:'2026-12-29',time:'21:00',repeat:'daily',cat:'課程',note:'1/5 期末考週'});
+$('#test-reminder').onclick=()=>{askPermission();fire('這是一則測試提醒','通知、響鈴會照你的設定');};
+
+/* =========================================================
+   行事曆（月 / 週 / 列表；學校行事 + 你的提醒）
+   ========================================================= */
+// 學校行事曆：[日期, 名稱, 說明, 顏色]
+const SCHOOL=[['2026-12-21','微積分 小考','工設系館 · 08:00','var(--p3)'],['2026-12-22','選課第二階段','成功入口 · 09:00–17:00','var(--red)'],['2026-12-22','基本設計 期中評圖','工設系館 · 13:10','var(--p3)'],['2026-12-24','繳交宿舍費截止','校務系統','var(--red)'],['2026-12-25','行憲紀念日','放假一天','var(--p2)'],['2026-12-29','基本設計 期末模型繳交','工設系館','var(--p3)'],['2026-12-31','跨年晚會','光復操場 19:00','var(--p2)'],['2027-01-01','元旦','放假','var(--p2)'],['2027-01-05','期末考週開始','1/5 – 1/9','var(--red)'],['2027-01-09','期末考週結束','','var(--red)'],['2027-01-12','寒假開始','','var(--p2)'],['2027-02-16','下學期開學','','var(--red)']];
+$('#cal-legend').innerHTML=[['學校行事','var(--red)'],['個人 · 生活','var(--p2)'],['課程 · 考試','var(--p3)'],['繳費','var(--p1)']].map(([l,c])=>`<span><i style="display:inline-block;width:14px;height:6px;border-radius:3px;background:${c};vertical-align:middle"></i> ${l}</span>`).join('');
+let calView='month',calSel=todayISO(),calCursor=todayISO();
+function itemsOn(iso){const d=parseISO(iso);const sch=SCHOOL.filter(x=>x[0]===iso).map(x=>({time:'',title:x[1],sub:x[2],color:x[3]}));
+  const rem=OPT.sync?REMS.filter(r=>r.repeat==='none'&&occursOn(r,d)).map(r=>({time:r.time,title:r.title,sub:'提醒 · '+[r.note,r.cat].filter(Boolean).join(' · '),color:CAT_COLOR[r.cat],rid:r.id,daily:r.repeat==='daily'})):[];
+  return sch.concat(rem).sort((a,b)=>(a.time||'00').localeCompare(b.time||'00'));}
+function drawCalendar(){if(!$('#cal-body'))return;const sel=parseISO(calSel),cur=parseISO(calCursor),t=todayISO();
+  if(calView==='month'){const y=cur.getFullYear(),m=cur.getMonth();$('#cal-title').textContent=`${y} 年 ${m+1} 月`;const first=new Date(y,m,1),startPad=first.getDay(),days=new Date(y,m+1,0).getDate();
+    let h=WD.map((d,i)=>`<div class="wd ${i===0||i===6?'we':''}">${d}</div>`).join('');
+    const cells=Math.ceil((startPad+days)/7)*7;for(let i=0;i<cells;i++){const d=new Date(y,m,1-startPad+i),iso=isoOf(d),other=d.getMonth()!==m;const marks=itemsOn(iso).filter(x=>!x.daily).slice(0,3).map(x=>`<span class="ev" style="background:${x.color}"></span>`).join('');
+      h+=`<button class="day ${other?'other':''} ${d.getDay()%6===0?'we':''} ${iso===calSel?'sel':''} ${iso===t?'today':''}" data-iso="${iso}" aria-label="${d.getMonth()+1} 月 ${d.getDate()} 日"><span class="n">${d.getDate()}</span>${marks}</button>`;}
+    $('#cal-body').innerHTML=`<div class="month">${h}</div>`;}
+  else if(calView==='week'){const s=new Date(cur);s.setDate(s.getDate()-s.getDay());const days=[...Array(7)].map((_,i)=>{const d=new Date(s);d.setDate(s.getDate()+i);return isoOf(d);});
+    $('#cal-title').textContent=`${md(days[0])} – ${md(days[6])}`;
+    $('#cal-body').innerHTML=`<div class="weekview">${days.map(iso=>{const d=parseISO(iso);return `<button class="col ${iso===t?'today':''}" data-iso="${iso}" style="text-align:left;${iso===calSel?'border:1.5px solid var(--ink)':''}"><b style="font-size:13px">週${WD[d.getDay()]} ${md(iso)}</b>${itemsOn(iso).map(x=>`<span class="item" style="border-left-color:${x.color}">${x.time?x.time+' ':''}${esc(x.title)}</span>`).join('')||'<span class="sub">—</span>'}</button>`;}).join('')}</div>`;}
+  else{const days=[...Array(45)].map((_,i)=>addDays(calCursor,i));$('#cal-title').textContent=`${md(days[0])} 起 45 天`;
+    const rows=days.map(iso=>[iso,itemsOn(iso).filter(x=>!x.daily)]).filter(x=>x[1].length);
+    $('#cal-body').innerHTML=rows.length?rows.map(([iso,its])=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b class="muted" style="font-size:13px">${md(iso)} 週${WD[parseISO(iso).getDay()]}</b>${its.map(x=>`<button class="event" style="margin-top:6px" ${x.rid?`data-rid="${x.rid}"`:''}><span class="vbar" style="background:${x.color};min-height:28px"></span><span class="grow"><b>${x.time?x.time+' ':''}${esc(x.title)}</b><span class="sub" style="display:block">${esc(x.sub)}</span></span></button>`).join('')}</div>`).join(''):'<p class="empty">這段時間沒有行程</p>';}
+  $('#cal-sub').textContent=`今天 ${md(t)} 星期${WD[new Date().getDay()]}`;
+  const its=itemsOn(calSel);$('#day-title').textContent=`${sel.getMonth()+1} 月 ${sel.getDate()} 日　星期${WD[sel.getDay()]}`;$('#day-count').textContent=its.length+' 件';
+  $('#day-events').innerHTML=its.length?its.map(x=>`<button class="event" ${x.rid?`data-rid="${x.rid}"`:''}><div style="width:50px"><b style="font-size:16px">${x.time||'全天'}</b></div><span class="vbar" style="background:${x.color}"></span><div class="grow"><b style="font-size:15px">${x.rid?'🔔 ':''}${esc(x.title)}</b><div class="sub">${esc(x.sub)}</div></div></button>`).join(''):'<p class="empty">這天沒有行程</p>';
+  const up=[];for(let i=0;i<60&&up.length<6;i++){const iso=addDays(t,i);itemsOn(iso).filter(x=>!x.daily&&!(i===0&&x.time&&x.time<=nowHM())).forEach(x=>up.length<6&&up.push([iso,x]));}
+  $('#upcoming').innerHTML=up.length?up.map(([iso,x])=>`<button class="list-row" data-iso="${iso}" style="text-align:left"><span class="datebox" style="background:${x.color};color:${onDark(x.color)?'var(--on-red)':'var(--ink)'}">${md(iso)}<small>週${WD[parseISO(iso).getDay()]}</small></span><span class="grow" style="font-size:14px">${esc(x.title)}</span></button>`).join(''):'<p class="empty">最近沒有行程</p>';}
+function shiftCal(n){const c=parseISO(calCursor);if(calView==='month')c.setMonth(c.getMonth()+n,1);else if(calView==='week')c.setDate(c.getDate()+7*n);else c.setDate(c.getDate()+45*n);calCursor=isoOf(c);drawCalendar();}
+$('#cal-prev').onclick=()=>shiftCal(-1);$('#cal-next').onclick=()=>shiftCal(1);$('#cal-today').onclick=()=>{calCursor=calSel=todayISO();drawCalendar();};
+$('#cal-view').addEventListener('click',e=>{const c=e.target.closest('[data-v]');if(!c)return;calView=c.dataset.v;$$('#cal-view .chip').forEach(x=>x.classList.toggle('on',x===c));calCursor=calSel;drawCalendar();});
+$('#page-calendar').addEventListener('click',e=>{if(e.target.closest('[data-rid]'))return;const b=e.target.closest('[data-iso]');if(!b)return;calSel=b.dataset.iso;if(b.closest('#upcoming')){calCursor=calSel;}drawCalendar();});
+$('#add-on-day').onclick=()=>openReminder({date:calSel});$('#cal-add').onclick=()=>openReminder({date:calSel});
+
+/* =========================================================
+   切換頁面、彈窗、共用互動
+   ========================================================= */
+function go(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));window.scrollTo(0,0);
+  try{history.replaceState(null,'','#'+page);}catch(e){}if(page==='timetable')drawTimetable();if(page==='home')drawToday();if(page==='reminders')drawReminders();}
+$$('.nav').forEach(n=>n.onclick=()=>go(n.dataset.page));
+document.addEventListener('click',e=>{
+  if(e.target.id==='cf-yes'){const f=cfYes;closeConfirm();if(f)f();return;}
+  if(e.target.id==='cf-no'||e.target.id==='modal-confirm'){closeConfirm();return;}
+  const g=e.target.closest('[data-go]');if(g){if(g.hasAttribute('data-close'))closeModals();go(g.dataset.go);return;}
+  if(e.target.closest('[data-close]')||e.target.classList.contains('overlay')){closeModals();return;}
+  const t=e.target.closest('.toggle');if(t){t.classList.toggle('on');return;}
+  const ch=e.target.closest('.chips.one .chip');if(ch){ch.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===ch));}
+});
+// 在彈窗裡按 Enter＝完成（儲存／發布）；Shift+Enter 才換行；打中文選字時不會誤觸
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing||e.keyCode===229)return;
+  const ov=e.target.closest&&e.target.closest('.overlay.open');if(!ov)return;if(e.target.tagName==='BUTTON'||e.target.tagName==='A')return;
+  const btn=ov.querySelector('[data-submit]')||[...ov.querySelectorAll('#i-actions button')].pop();if(!btn)return;e.preventDefault();btn.click();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal-confirm').classList.contains('open')){closeConfirm();return;}closeModals();$('#story-view').classList.remove('open');}});
+
+/* ===== 啟動 ===== */
+paintIcons();paintProfile();applyLook();drawLinks();drawTimetable();drawToday();drawTodos();drawReviews();drawFeed();drawPlaces();drawMoney();drawMode();drawReminders();checkDue();
+const startPage=(location.hash||'').slice(1);if(startPage&&document.getElementById('page-'+startPage))go(startPage);
+if(!SET.loggedIn)showLogin(true);
+</script>
+</body>
+</html>
