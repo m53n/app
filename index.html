@@ -1462,6 +1462,22 @@ main{
   background:var(--red);
   border-radius:2px
 }
+
+/* 學生證本體可以點：蓋一層透明連結在卡片上 */
+
+.idcard-link{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  border-radius:14px
+}
+.idcard{
+  transition:transform .15s, box-shadow .15s
+}
+.idcard:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 18px rgba(62,40,20,.18)
+}
 .group h4{
   font-size:13px;
   color:var(--muted);
@@ -1826,6 +1842,7 @@ main{
       <div class="header"><div><h1>設定</h1></div></div>
       <div class="id-row">
         <div class="idcard" aria-label="學生證">
+          <a class="idcard-link" href="https://docusky.org.tw/DocuSky/docuTools/DocuGIS2/index.html?f=114cdf18-2b6f-4fa0-b72f-6c74ac04c748" target="_blank" rel="noopener" aria-label="打開 DocuGIS 頁面"></a>          
           <div class="band"><div class="seal">成</div><div class="grow"><b>國立成功大學</b><small>NATIONAL CHENG KUNG UNIVERSITY</small></div><b>學生證</b></div>
           <div class="photo"></div>
           <dl>
