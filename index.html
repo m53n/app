@@ -1818,6 +1818,227 @@ h1,h2,h3,.tile,.course b,.reminder b{
   opacity:.9;
   box-shadow:inset 0 0 0 2px rgba(200,69,59,.15)
 }
+
+/* =========================================================
+   v9：手機、平板、電腦版面整理
+   ========================================================= */
+
+/* 可以收起來的卡片（轉盤選項、提醒方式）：平常收著，點標題才打開 */
+.fold-head{
+  width:100%;
+  text-align:left;
+  cursor:pointer
+}
+.fold-arrow{
+  display:inline-block;
+  font-style:normal;
+  transition:rotate .2s
+}
+.fold.open .fold-arrow{ rotate:180deg }
+.fold:not(.open) .fold-body{ display:none }
+.fold-body{
+  display:flex;
+  flex-direction:column;
+  gap:10px
+}
+
+/* 手機、平板：上下疊的卡片一律一樣寬，不會一張寬一張窄 */
+@media (max-width:900px){
+  .row.stack-md{ align-items:stretch!important }
+  .row.stack-md>.side{ width:auto!important }
+}
+
+/* ---------- 設定：學生證在上面置中，四個設定群組排成格子 ---------- */
+.set-grid{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:22px
+}
+.set-grid .id-row{
+  flex-direction:row;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:stretch
+}
+.set-groups{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+  align-items:start
+}
+/* 膠帶改貼在學生證本體上，學生證跑到哪膠帶就跟到哪 */
+.id-row::before{ display:none }
+.idcard{ overflow:visible }
+.idcard .band{ border-radius:13px 13px 0 0 }
+.idcard::before{
+  content:"";
+  position:absolute;
+  top:-12px;
+  left:22px;
+  width:104px;
+  height:26px;
+  z-index:6;
+  rotate:-9deg;
+  background:rgba(232,131,74,.45);
+  background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.4) 0 5px,transparent 5px 10px);
+  clip-path:polygon(2% 0,98% 0,100% 20%,97% 40%,100% 60%,97% 80%,100% 100%,2% 100%,0 80%,3% 60%,0 40%,3% 20%);
+  pointer-events:none
+}
+
+/* ---------- 課表 ---------- */
+/* 平板：整週課表剛好塞進螢幕寬，不用左右滑 */
+@media (min-width:701px){
+  .tt{ min-width:0 }
+}
+@media (min-width:701px) and (max-width:900px){
+  .tt{ grid-template-columns:58px repeat(5,minmax(0,1fr)) }
+  .tt .period .no{ font-size:18px }
+  .tt .period .tm{ font-size:11px }
+  .course b{ font-size:12.5px }
+}
+/* 手機：一樣是整週的格子，縮小字和節次欄，剛好塞進螢幕寬 */
+@media (max-width:700px){
+  .tt-wrap{ overflow:visible }
+  .tt{
+    min-width:0;
+    grid-template-columns:40px repeat(5,minmax(0,1fr));
+    grid-template-rows:34px repeat(9,64px)
+  }
+  .tt .dayh{ font-size:12px }
+  .tt .dayh small{ font-size:9px }
+  .tt .period .tm{ font-size:8.5px; font-weight:400 }
+  .tt .period .no{ font-size:15px }
+  .course{ margin:2px; padding:8px 4px 4px }
+  .course::before{ height:4px }
+  .course b{
+    font-size:11px;
+    line-height:1.25;
+    word-break:break-all;
+    display:-webkit-box;
+    -webkit-line-clamp:4;
+    -webkit-box-orient:vertical;
+    overflow:hidden
+  }
+  .course span{
+    font-size:9px;
+    margin-top:3px;
+    word-break:break-all;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden
+  }
+  .course .has-note{ display:none }
+}
+
+/* ---------- 課程評價：手機、平板只看清單，點課程才跳出詳細 ---------- */
+.rv-backdrop{ display:none }
+.rv-close{ display:none!important }
+@media (max-width:900px){
+  #rv-detail{ display:none!important }
+  #page-reviews.rv-open #rv-detail{
+    display:flex!important;
+    position:fixed;
+    z-index:46;
+    left:50%;
+    top:50%;
+    translate:-50% -50%;
+    width:min(620px,92vw);
+    max-height:86dvh;
+    overflow-y:auto;
+    flex:none
+  }
+  #page-reviews.rv-open #rv-detail::after{ display:none }
+  #page-reviews.rv-open .rv-backdrop{
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:45;
+    background:var(--dim)
+  }
+  .rv-close{ display:grid!important }
+}
+@media (min-width:701px) and (max-width:900px){
+  .split .left{ flex:1; min-height:0 }
+  #course-list{ flex:1; overflow-y:auto; min-height:0; max-height:none }
+}
+@media (max-width:700px){
+  #page-reviews.rv-open #rv-detail{
+    left:0;
+    right:0;
+    top:auto;
+    bottom:0;
+    translate:none;
+    width:auto;
+    max-height:88dvh;
+    border-radius:16px 16px 0 0;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom))
+  }
+}
+
+/* ---------- 地圖：手機、平板地圖放上面，不會被切掉 ---------- */
+@media (max-width:900px){
+  .map-layout{ flex-direction:column }
+  .map-frame{ order:-1; flex:none; height:300px; min-height:0 }
+}
+@media (min-width:701px) and (max-width:900px){
+  .map-layout{ min-height:0 }
+  .map-frame{ height:40dvh }
+  .map-panel{ flex:1; min-height:0; max-height:none; overflow-y:auto }
+}
+
+/* ---------- 轉盤：平板時「選項」「最近結果」左右並排 ---------- */
+@media (min-width:701px) and (max-width:900px){
+  #page-wheel .side{ flex-direction:row!important; align-items:flex-start }
+  #page-wheel .side>.card{ flex:1; min-width:0 }
+}
+
+/* ---------- 行事曆 ---------- */
+.cal-side{ width:300px }
+.cal-up{ max-height:42% }
+#upcoming{ flex:1 }
+@media (min-width:701px) and (max-width:900px){
+  /* 平板：整個月完整顯示，下面兩張卡左右並排 */
+  #page-calendar .row>.card{ flex:none }
+  #cal-body{ flex:none; overflow:visible }
+  .month{ height:auto; grid-auto-rows:64px }
+  #page-calendar .cal-side{ flex-direction:row!important; flex:1; min-height:0 }
+  #page-calendar .cal-side>.card{ flex:1; max-height:none; min-height:0 }
+}
+
+/* ---------- 提醒：平板時下面兩張卡左右並排 ---------- */
+@media (min-width:701px) and (max-width:900px){
+  #page-reminders .side{ flex-direction:row!important; flex:none; overflow:visible; align-items:flex-start }
+  #page-reminders .side>.card{ flex:1; min-width:0 }
+}
+
+/* ---------- 記帳 ---------- */
+/* 紅色總覽卡上面的小字原本被染成灰色，看不清楚 */
+.summary .card-head span{
+  color:var(--on-red);
+  opacity:.85
+}
+/* 明細清單留一點邊，歪斜的紙片和陰影才不會被切掉 */
+#records{ padding:4px 6px 14px }
+/* 平板：明細和右邊的統計左右並排，不要上下擠在一起 */
+@media (min-width:701px) and (max-width:900px){
+  #page-money .row.stack-md{ flex-direction:row }
+  #page-money .row.stack-md>.side{ width:230px!important }
+}
+
+/* ---------- 動態：電腦版置中 ---------- */
+@media (min-width:901px){
+  #page-feed>.card-head{
+    width:min(640px,100%);
+    margin:0 auto
+  }
+  #tab-posts{ justify-content:center }
+  #tab-thoughts{
+    width:100%;
+    margin:0 auto
+  }
+}
 </style>
 </head>
 <body>
@@ -1897,6 +2118,7 @@ h1,h2,h3,.tile,.course b,.reminder b{
         </div>
         <div class="card" style="flex:1;gap:16px;padding:22px" id="rv-detail"></div>
       </div>
+      <div class="rv-backdrop" id="rv-backdrop"></div>
     </section>
 
     <!-- ========== 動態 ========== -->
@@ -1981,8 +2203,9 @@ h1,h2,h3,.tile,.course b,.reminder b{
           <button class="btn dark" style="width:100%" id="spin">開始轉動</button>
         </div>
         <div class="side" style="display:flex;flex-direction:column;gap:16px">
-          <div class="card" style="gap:8px"><div class="card-head"><h3>選項</h3><span id="opt-count"></span></div><div id="options" style="display:flex;flex-direction:column;gap:8px"></div>
-            <div class="inline-add"><input id="new-opt" placeholder="新增選項" aria-label="新增選項"><button class="chip" id="add-opt">＋</button></div></div>
+          <div class="card fold" style="gap:8px"><button class="card-head fold-head" aria-expanded="false"><h3>選項</h3><span><span id="opt-count"></span> <i class="fold-arrow">▾</i></span></button>
+            <div class="fold-body"><div id="options" style="display:flex;flex-direction:column;gap:8px"></div>
+            <div class="inline-add"><input id="new-opt" placeholder="新增選項" aria-label="新增選項"><button class="chip" id="add-opt">＋</button></div></div></div>
           <div class="card" style="gap:8px"><div class="card-head"><h3>最近結果</h3><button class="sub" id="clear-recent">清除</button></div>
             <div id="recent" style="display:flex;flex-direction:column;gap:8px"></div>
             <div class="list-row"><span class="grow sub" id="exclude-label">排除最近吃過的</span><button class="toggle on" id="exclude-recent" aria-label="排除最近轉到的選項"></button></div>
@@ -2005,10 +2228,10 @@ h1,h2,h3,.tile,.course b,.reminder b{
           <div id="cal-body" class="scroll-y" style="flex:1"></div>
           <div class="chips" style="gap:14px;font-size:12px;color:var(--muted)" id="cal-legend"></div>
         </div>
-        <div class="side" style="width:300px;display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="side cal-side" style="display:flex;flex-direction:column;gap:14px;min-height:0">
           <div class="card" style="flex:1;min-height:0"><div class="card-head"><h3 id="day-title"></h3><span id="day-count"></span></div><div id="day-events" class="scroll-y" style="display:flex;flex-direction:column;gap:10px;flex:1"></div>
             <button id="add-on-day" style="padding:12px;border:1.5px dashed var(--muted);border-radius:8px;color:var(--muted);text-align:left">＋　在這天新增事件</button></div>
-          <div class="card" style="max-height:42%;min-height:0"><h3 style="font-size:17px">接下來</h3><div id="upcoming" class="scroll-y" style="display:flex;flex-direction:column;gap:10px"></div></div>
+          <div class="card cal-up" style="min-height:0"><h3 style="font-size:17px">接下來</h3><div id="upcoming" class="scroll-y" style="display:flex;flex-direction:column;gap:10px"></div></div>
         </div>
       </div>
     </section>
@@ -2030,13 +2253,15 @@ h1,h2,h3,.tile,.course b,.reminder b{
           <div id="past-wrap" style="display:none;flex-direction:column;gap:10px"><b class="muted" style="font-size:15px;padding-top:8px">已經過了</b><div id="past-reminders" style="display:flex;flex-direction:column;gap:10px"></div></div>
         </div>
         <div class="side scroll-y" style="display:flex;flex-direction:column;gap:16px">
-          <div class="card"><h3 style="font-size:17px">提醒方式</h3>
+          <div class="card fold"><button class="card-head fold-head" aria-expanded="false"><h3 style="font-size:17px">提醒方式</h3><span>點開設定 <i class="fold-arrow">▾</i></span></button>
+            <div class="fold-body">
             <div class="list-row"><span class="grow">推播通知</span><button class="toggle" id="opt-push" aria-label="推播通知"></button></div>
             <div class="list-row"><span class="grow">鬧鐘響鈴</span><button class="toggle" id="opt-alarm" aria-label="鬧鐘響鈴"></button></div>
             <div class="list-row"><span class="grow">同步到行事曆<span class="sub" style="display:block">只放單次提醒，重複的不放</span></span><button class="toggle" id="opt-sync" aria-label="同步到行事曆"></button></div>
             <div class="list-row"><span class="grow">安靜時段 00–07</span><button class="toggle" id="opt-quiet" aria-label="安靜時段"></button></div>
             <p class="sub" id="perm-status"></p>
             <button class="btn" id="test-reminder" style="font-size:13px;padding:8px">測試一下提醒</button>
+            </div>
           </div>
           <div class="card" style="background:var(--p1)"><h3 style="font-size:17px">小建議</h3>
             <p style="font-size:14px">期末考週快到了，要不要前一週每天晚上 9 點提醒你複習？</p>
@@ -2052,7 +2277,7 @@ h1,h2,h3,.tile,.course b,.reminder b{
       <div class="set-grid">
       <div class="id-row">
         <div class="idcard" aria-label="學生證">
-          <a class="idcard-link" href="https://docusky.org.tw/DocuSky/docuTools/DocuGIS2/index.html?f=114cdf18-2b6f-4fa0-b72f-6c74ac04c748" target="_blank" rel="noopener" aria-label="打開 DocuGIS 頁面"></a>          
+          <a class="idcard-link" href="https://docusky.org.tw/DocuSky/docuTools/StoryMap/index.html?url=2dcdedb9-6971-48f7-8f2d-51c4a44f0f93" target="_blank" rel="noopener" aria-label="打開 DocuGIS 頁面"></a>          
           <div class="band"><div class="seal">成</div><div class="grow"><b>國立成功大學</b><small>NATIONAL CHENG KUNG UNIVERSITY</small></div><b>學生證</b></div>
           <div class="photo"></div>
           <dl>
@@ -2071,16 +2296,13 @@ h1,h2,h3,.tile,.course b,.reminder b{
           <p style="border:1.5px dashed var(--muted);border-radius:8px;padding:12px 14px;font-size:12px;color:var(--muted)">學生證資料由學校校務系統同步，無法在 App 裡修改。資料有誤請洽註冊組。</p>
         </div>
       </div>
-      <div class="row stack-sm" style="align-items:flex-start">
-        <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="set-groups">
           <div class="group"><h4>帳號連結</h4><div class="card" id="links-card"></div></div>
           <div class="group"><h4>通知</h4><div class="card">
             <div class="item">課程提醒（上課前 10 分鐘）<button class="toggle" id="set-classrem" aria-label="課程提醒"></button></div>
             <div class="item">作業截止提醒<button class="toggle" id="set-hw" aria-label="作業截止提醒"></button></div>
             <div class="item">公告與講座<button class="toggle" id="set-news" aria-label="公告與講座"></button></div>
             <div class="item">動態回覆<button class="toggle" id="set-reply" aria-label="動態回覆"></button></div></div></div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:18px">
           <div class="group"><h4>外觀</h4><div class="card">
             <div class="item">深色模式<button class="toggle" id="set-dark" aria-label="深色模式"></button></div>
             <button class="item" id="set-font">字體大小<span class="muted" id="font-label">標準 ›</span></button></div></div>
@@ -2088,7 +2310,6 @@ h1,h2,h3,.tile,.course b,.reminder b{
             <button class="item" id="semester-btn">學期設定<span class="muted">115-1 ›</span></button>
             <button class="item" id="feedback-btn">意見回饋<span class="muted">›</span></button>
             <button class="item" id="reset-btn">清除 App 資料<span class="muted">回到預設 ›</span></button></div></div>
-        </div>
       </div>
       </div>
     </section>
@@ -2418,17 +2639,19 @@ function drawReviews(){const q=$('#rv-search').value.trim().toLowerCase();let li
   $('#course-list').innerHTML=list.length?list.map((r,i)=>`<button class="rv-item ${r.id===rvSel?'on':''}" data-rv="${r.id}"><span class="avatar" style="background:${['var(--red)','var(--p1)','var(--p2)','var(--p3)'][i%4]}"></span><span class="grow"><b style="font-size:15px;display:block">${esc(r.name)}${RV.fav.includes(r.id)?' ★':''}</b><span class="sub">${esc(r.dept)}${r.teacher?' · '+esc(r.teacher):''}</span><span class="stars" style="display:block">${starStr(rvScore(r))} ${rvScore(r).toFixed(1)}</span></span></button>`).join(''):'<p class="empty">找不到符合的課程</p>';
   const r=REVIEWS.find(x=>x.id===rvSel);if(!r||!list.length){$('#rv-detail').innerHTML='<p class="empty">換個關鍵字或分類看看</p>';return;}
   const all=rvAll(r),fav=RV.fav.includes(r.id);
-  $('#rv-detail').innerHTML=`<div class="card-head" style="align-items:flex-start"><div><h2 style="font-size:24px">${esc(r.name)}</h2><p class="muted">${esc(r.dept)}${r.teacher?' · '+esc(r.teacher):''} · ${r.credits} 學分 · ${r.type}</p></div><button class="icon-btn" id="rv-fav" style="background:${fav?'var(--red)':'var(--p1)'};color:${fav?'var(--on-red)':'var(--ink)'}" aria-pressed="${fav}" aria-label="${fav?'取消收藏':'收藏'}">${icon('star')}</button></div>
+  $('#rv-detail').innerHTML=`<div class="card-head" style="align-items:flex-start"><div><h2 style="font-size:24px">${esc(r.name)}</h2><p class="muted">${esc(r.dept)}${r.teacher?' · '+esc(r.teacher):''} · ${r.credits} 學分 · ${r.type}</p></div><div class="actions"><button class="icon-btn" id="rv-fav" style="background:${fav?'var(--red)':'var(--p1)'};color:${fav?'var(--on-red)':'var(--ink)'}" aria-pressed="${fav}" aria-label="${fav?'取消收藏':'收藏'}">${icon('star')}</button><button class="icon-btn rv-close" id="rv-close" aria-label="關閉">✕</button></div></div>
   <div class="score"><div><div class="big">${rvScore(r).toFixed(1)}</div><div class="stars">${starStr(rvScore(r))}</div><div class="sub">${all.length+120} 則評價</div></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:180px">${r.bars.map((v,i)=>`<div class="list-row" style="gap:10px"><span style="font-size:12px;width:56px">${BAR_LABELS[i]}</span><span class="bar"><i style="width:${v/5*100}%;background:${['var(--red)','var(--p2)','var(--p3)','var(--ink)'][i]}"></i></span><b style="font-size:12px">${v.toFixed(1)}</b></div>`).join('')}</div></div>
   <div class="chips">${r.tags.map(t=>`<button class="chip" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>
   <h3 style="font-size:17px">最新評價</h3>${all.slice().reverse().map(([w,s,t,d])=>`<div class="review"><div class="card-head"><b style="font-size:13px">${esc(w)}</b><span class="stars">${starStr(s)}</span></div><p style="font-size:14px">${esc(t)}</p><span class="sub">${esc(d)}</span></div>`).join('')}
   <button class="btn dark" id="rv-write">＋ 寫評價</button>`;}
 $('#rv-search').addEventListener('input',drawReviews);
 $('#rv-filter').addEventListener('click',e=>{const c=e.target.closest('[data-f]');if(!c)return;rvFilter=c.dataset.f;$$('#rv-filter .chip').forEach(x=>x.classList.toggle('on',x===c));drawReviews();});
-$('#course-list').addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(!b)return;rvSel=b.dataset.rv;drawReviews();if(innerWidth<900)$('#rv-detail').scrollIntoView({behavior:'smooth'});});
-$('#rv-detail').addEventListener('click',e=>{if(e.target.closest('#rv-fav')){const i=RV.fav.indexOf(rvSel);if(i>=0)RV.fav.splice(i,1);else RV.fav.push(rvSel);saveRV();drawReviews();toast(i>=0?'已取消收藏':'已加入收藏');}
+$('#course-list').addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(!b)return;rvSel=b.dataset.rv;drawReviews();if(innerWidth<=900)$('#page-reviews').classList.add('rv-open');});
+const closeRv=()=>$('#page-reviews').classList.remove('rv-open');
+$('#rv-backdrop').onclick=closeRv;
+$('#rv-detail').addEventListener('click',e=>{if(e.target.closest('#rv-close')){closeRv();return;}if(e.target.closest('#rv-fav')){const i=RV.fav.indexOf(rvSel);if(i>=0)RV.fav.splice(i,1);else RV.fav.push(rvSel);saveRV();drawReviews();toast(i>=0?'已取消收藏':'已加入收藏');}
   if(e.target.closest('#rv-write')){newStars=0;drawStarPick();$('#w-text').value='';$('#w-error').textContent='';$('#w-heading').textContent='評價「'+REVIEWS.find(x=>x.id===rvSel).name+'」';openModal('review');}
-  const tg=e.target.closest('[data-tag]');if(tg){$('#rv-search').value=tg.dataset.tag;rvFilter='all';$$('#rv-filter .chip').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));drawReviews();}});
+  const tg=e.target.closest('[data-tag]');if(tg){closeRv();$('#rv-search').value=tg.dataset.tag;rvFilter='all';$$('#rv-filter .chip').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));drawReviews();}});
 function drawStarPick(){$('#w-stars').innerHTML=[1,2,3,4,5].map(n=>`<button class="${n<=newStars?'on':''}" data-star="${n}" aria-label="${n} 顆星">★</button>`).join('');}
 $('#w-stars').addEventListener('click',e=>{const b=e.target.closest('[data-star]');if(!b)return;newStars=+b.dataset.star;drawStarPick();$('#w-error').textContent='';});
 $('#w-save').onclick=()=>{const t=$('#w-text').value.trim();if(!newStars){$('#w-error').textContent='請先選評分';return;}if(t.length<5){$('#w-error').textContent='心得至少寫 5 個字';return;}
@@ -2730,6 +2953,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='cf-no'||e.target.id==='modal-confirm'){closeConfirm();return;}
   const g=e.target.closest('[data-go]');if(g){if(g.hasAttribute('data-close'))closeModals();go(g.dataset.go);return;}
   if(e.target.closest('[data-close]')||e.target.classList.contains('overlay')){closeModals();return;}
+  const fh=e.target.closest('.fold-head');if(fh){const f=fh.closest('.fold');f.classList.toggle('open');fh.setAttribute('aria-expanded',f.classList.contains('open'));return;}
   const t=e.target.closest('.toggle');if(t){t.classList.toggle('on');return;}
   const ch=e.target.closest('.chips.one .chip');if(ch){ch.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===ch));}
 });
@@ -2737,7 +2961,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing||e.keyCode===229)return;
   const ov=e.target.closest&&e.target.closest('.overlay.open');if(!ov)return;if(e.target.tagName==='BUTTON'||e.target.tagName==='A')return;
   const btn=ov.querySelector('[data-submit]')||[...ov.querySelectorAll('#i-actions button')].pop();if(!btn)return;e.preventDefault();btn.click();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal-confirm').classList.contains('open')){closeConfirm();return;}closeModals();$('#story-view').classList.remove('open');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal-confirm').classList.contains('open')){closeConfirm();return;}if($('.overlay.open')){closeModals();return;}$('#page-reviews').classList.remove('rv-open');$('#story-view').classList.remove('open');}});
 
 /* ===== 啟動 ===== */
 paintIcons();paintProfile();applyLook();drawLinks();drawTimetable();drawToday();drawTodos();drawReviews();drawFeed();drawPlaces();drawMoney();drawMode();drawReminders();checkDue();
