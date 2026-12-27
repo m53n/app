@@ -7,7 +7,7 @@
 <title>．成大．</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    色票：這裡改配色！！（上面淺色、下面深色）
@@ -97,13 +97,22 @@ svg{
   flex:none
 }
 .sr-only{
-  position:absolute;width:1px;
+  position:absolute;
+  width:1px;
   height:1px;
   overflow:hidden;
   clip:rect(0 0 0 0)
 }
 
 /* ===== 整體版面（先暫定平板、電腦：左側欄；手機：底部導覽） ===== */
+
+/* ===== 紙感 1：紙的纖維紋理 ===== */
+:root{
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .2 0 0 0 0 .16 .12 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+body,.card,.hero,.idcard,.sidebar{
+  background-image:var(--grain)
+}
 
 .app{
   display:flex;
@@ -170,25 +179,7 @@ main{
   width:100%
 }
 [data-font="lg"] main{zoom:1.1} [data-font="xl"] main{zoom:1.22}
-@media (min-width:1200px){
-  .sidebar{
-    width:180px;
-    align-items:stretch;
-    padding:28px 16px
-  }
-  .logo{
-    margin-left:8px
-  }
-  .nav{
-    width:auto;
-    flex-direction:row;
-    justify-content:flex-start;
-    gap:12px;
-    padding:0 14px;
-    font-size:14px;
-    min-height:46px
-  }
-}
+
 @media (max-width:700px){
   .app{
     flex-direction:column
@@ -397,7 +388,8 @@ main{
   height:22px;
   border-radius:50%;
   background:var(--muted);
-  top:2.5px;left:3px;
+  top:2.5px;
+  left:3px;
   transition:.2s
 }
 .toggle.on{
@@ -578,7 +570,8 @@ main{
 .tile{
   border:1.5px solid var(--ink);
   border-radius:var(--radius);
-  padding:14px 6px;display:flex;
+  padding:14px 6px;
+  display:flex;
   flex-direction:column;
   align-items:center;
   gap:8px;
@@ -1025,7 +1018,8 @@ main{
   background:var(--line)
 }
 .thought .body{
-  flex:1;display:flex;
+  flex:1;
+  display:flex;
   flex-direction:column;
   gap:5px;
   min-width:0
@@ -1170,7 +1164,8 @@ main{
   flex:none
 }
 .week-bars{
-  display:flex;align-items:flex-end;
+  display:flex;
+  align-items:flex-end;
   gap:8px;
   height:150px
 }
@@ -1209,7 +1204,8 @@ main{
 }
 .pointer{
   position:absolute;
-  top:0;left:50%;
+  top:0;
+  left:50%;
   transform:translateX(-50%);
   width:0;
   height:0;
@@ -1506,7 +1502,8 @@ main{
 
 .overlay{
   position:fixed;
-  inset:0;background:var(--dim);
+  inset:0;
+  background:var(--dim);
   display:none;
   align-items:center;
   justify-content:center;
@@ -1614,6 +1611,213 @@ main{
   width:0;
   background:#fff
 }
+/* =========================================================
+   v7：導覽列收合、一頁放得下、行事曆事件、轉盤跳過
+   ========================================================= */
+
+/* 導覽列：滑鼠停一下顏色微微變深 */
+.nav{
+  transition:background-color .2s ease .15s,border-color .2s
+}
+.nav:hover{
+  background:color-mix(in srgb,var(--surface) 92%,var(--ink))
+}
+.nav.active:hover{
+  background:color-mix(in srgb,var(--p1) 92%,var(--ink))
+}
+button.logo{
+  border:none;
+  cursor:pointer
+}
+
+/* 平板、電腦：平常只有圖示，按「成」展開 */
+@media (min-width:701px){
+  .sidebar{ width:76px; padding:20px 0 16px; transition:width .2s }
+  .nav{ width:56px; min-height:50px }
+  .nav span{ display:none }
+  .app.nav-open .sidebar{ width:240px; align-items:stretch; padding:20px 16px 16px }
+  .app.nav-open .logo{ margin-left:4px }
+  .app.nav-open .nav{ width:auto; flex-direction:row; justify-content:flex-start; gap:14px; padding:0 14px; min-height:46px; font-size:15px }
+  .app.nav-open .nav span{ display:inline }
+
+  /* 每一頁都塞進一個螢幕，太長的清單在框框裡自己捲 */
+  main{ height:100dvh; overflow-y:auto; padding:22px 28px; max-width:1240px }
+  .page{ gap:14px }
+  .page.active{ height:100% }
+  .fill{ flex:1; min-height:0 }
+  .scroll-y{ overflow-y:auto; min-height:0 }
+  .header h1{ font-size:26px }
+  .hero{ padding:16px 20px }
+  .hero .ring{ width:84px; height:84px }
+  .hero .ring div{ width:68px; height:68px }
+  .tile{ padding:10px 6px }
+  .home-row{ align-items:stretch }
+  .home-row .card{ min-height:0 }
+  .home-row #today-classes,.home-row #todos,.home-row #news{ flex:1 }
+  .tt{ height:100%; min-height:480px; grid-template-rows:44px repeat(9,minmax(42px,1fr)) }
+  .course{ padding:12px 8px 6px }
+  .course b{ font-size:13px }
+  #tab-posts,#tab-thoughts{ overflow-y:auto; min-height:0 }
+  .money-left{ display:flex; flex-direction:column; gap:12px; min-height:0 }
+  .summary{ padding:18px 20px; gap:8px }
+  .summary .amt{ font-size:36px }
+  .wheel-wrap{ width:min(100%,clamp(220px,calc(100dvh - 430px),360px)) }
+  .month{ height:100%; grid-template-rows:auto; grid-auto-rows:minmax(48px,1fr) }
+  .day{ min-height:0 }
+  .group .item{ padding:11px 0 }
+}
+@media (min-width:901px){
+  .split.fill{ align-items:stretch }
+  .split .left{ min-height:0 }
+  #course-list{ flex:1; overflow-y:auto; min-height:0 }
+  #rv-detail{ overflow-y:auto; min-height:0 }
+  .map-layout{ min-height:0 }
+  .map-frame{ min-height:0 }
+  .map-panel{ max-height:none }
+}
+/* 平板直放：評價的課程清單限高，自己捲 */
+@media (min-width:701px) and (max-width:900px){
+  #course-list{ max-height:230px; overflow-y:auto }
+}
+
+/* 今天的課不另外框紅框，跟其他課一樣 */
+.course.today,.course.now{
+  outline:none
+}
+
+/* 設定頁：學生證一欄、設定兩欄 */
+.set-grid{
+  display:grid;
+  grid-template-columns:minmax(0,430px) minmax(0,1fr);
+  gap:20px;
+  align-items:start
+}
+.set-grid .id-row{ flex-direction:column; flex-wrap:nowrap }
+@media (max-width:1100px){
+  .set-grid{ grid-template-columns:minmax(0,1fr) }
+  .set-grid .id-row{ flex-direction:row; flex-wrap:wrap }
+}
+/* =========================================================
+   碎紙感：撕下來、貼上去的紙片
+   ========================================================= */
+:root{
+  --hand:'LXGW WenKai TC','Noto Serif TC',serif;
+  --paper-shadow:0 1px 2px rgba(62,40,20,.14), 0 8px 14px -9px rgba(62,40,20,.35);
+  --torn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12'%3E%3Cpath d='M0 12V5l6 3 5-5 6 4 6-5 7 4 6-2 5 5 7-6 7 3 6-5 6 6 7-3 6 4 7-6 6 4 7-3 6 5 7-4 7 2v7z' fill='%23F2EBDD'/%3E%3Cpath d='M0 5l6 3 5-5 6 4 6-5 7 4 6-2 5 5 7-6 7 3 6-5 6 6 7-3 6 4 7-6 6 4 7-3 6 5 7-4 7 2' fill='none' stroke='%23fff' stroke-opacity='.85' stroke-width='1.4'/%3E%3C/svg%3E")
+}
+[data-theme="dark"]{
+  --paper-shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 14px -9px rgba(0,0,0,.7);
+  --torn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12'%3E%3Cpath d='M0 12V5l6 3 5-5 6 4 6-5 7 4 6-2 5 5 7-6 7 3 6-5 6 6 7-3 6 4 7-6 6 4 7-3 6 5 7-4 7 2v7z' fill='%231C1915'/%3E%3Cpath d='M0 5l6 3 5-5 6 4 6-5 7 4 6-2 5 5 7-6 7 3 6-5 6 6 7-3 6 4 7-6 6 4 7-3 6 5 7-4 7 2' fill='none' stroke='%23fff' stroke-opacity='.18' stroke-width='1.4'/%3E%3C/svg%3E")
+}
+
+/* 1. 拿掉一大堆黑框，改成一張張有厚度的紙 */
+.card,.hero,.tile,.rec,.reminder,.post,.summary{
+  border:none;
+  box-shadow:var(--paper-shadow);
+  position:relative
+}
+
+/* 2. 下緣撕破的鋸齒（用頁面底色蓋出撕痕，再加一條白色紙纖維） */
+.card::after,.hero::after,.tile::after,.rec::after,.reminder::after,.post::after,.summary::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:12px;
+  background:var(--torn) left bottom/120px 12px repeat-x;
+  pointer-events:none;
+  z-index:3
+}
+.card,.hero,.tile,.rec,.reminder,.summary{
+  padding-bottom:calc(var(--pb,20px) + 8px)
+}
+.tile{ --pb:12px }
+.rec,.reminder{ --pb:14px }
+
+/* 3. 每張紙歪一點點，不要整整齊齊 */
+.hero{ rotate:-.4deg }
+.home-row>.card:nth-child(1){ rotate:-.6deg }
+.home-row>.card:nth-child(2){ rotate:.5deg }
+.tiles .tile:nth-child(odd){ rotate:-1.2deg }
+.tiles .tile:nth-child(even){ rotate:.9deg }
+.tiles .tile:nth-child(3n){ rotate:-.3deg }
+#records .rec:nth-of-type(odd),.reminder:nth-child(odd){ rotate:-.35deg }
+#records .rec:nth-of-type(even),.reminder:nth-child(even){ rotate:.3deg }
+
+/* 4. 紙膠帶：個人卡、今日課程、學生證 */
+.hero::before,
+.card:has(> #today-classes)::before,
+.id-row::before{
+  content:"";
+  position:absolute;
+  top:-11px;
+  width:104px;
+  height:26px;
+  z-index:6;
+  background:rgba(201,205,184,.75);
+  background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.4) 0 5px,transparent 5px 10px);
+  clip-path:polygon(2% 0,98% 0,100% 20%,97% 40%,100% 60%,97% 80%,100% 100%,2% 100%,0 80%,3% 60%,0 40%,3% 20%);
+  pointer-events:none
+}
+.hero::before{ right:60px; rotate:4deg }
+.card:has(> #today-classes)::before{ left:50%; translate:-50% 0; rotate:-3deg; background-color:rgba(200,69,59,.35) }
+.id-row{ position:relative }
+.id-row::before{ left:24px; rotate:-9deg; background-color:rgba(232,131,74,.45) }
+
+/* 5. 公告是一張便利貼（便利貼不是撕的，所以不要鋸齒） */
+.card:has(> #news){
+  background:#F3E29C;
+  background-image:var(--grain);
+  rotate:1.2deg;
+  border-radius:2px 2px 22px 2px;
+  box-shadow:0 12px 14px -10px rgba(62,40,20,.4)
+}
+[data-theme="dark"] .card:has(> #news){ background-color:#4A4130 }
+.card:has(> #news)::after{ display:none }
+
+/* 6. 待辦是一張筆記本內頁 */
+#todo-card{
+  background-image:
+    linear-gradient(90deg,transparent 10px,rgba(200,69,59,.4) 10px 11px,transparent 11px 13px,rgba(200,69,59,.4) 13px 14px,transparent 14px),
+    var(--grain)
+}
+#todos .list-row{
+  padding-bottom:7px;
+  border-bottom:1px solid rgba(92,140,170,.28)
+}
+
+/* 7. 標題用手寫感的字 */
+h1,h2,h3,.tile,.course b,.reminder b{
+  font-family:var(--hand)
+}
+.header h1{ font-size:32px; letter-spacing:.02em }
+
+/* 8. 首頁頭像改成名字印章 */
+.hero .ring{
+  border:none;
+  background:none;
+  width:auto;
+  height:auto
+}
+.hero .ring div{
+  width:84px;
+  height:84px;
+  border-radius:10px;
+  background:none;
+  border:3px solid var(--red);
+  color:var(--red);
+  display:grid;
+  place-items:center;
+  writing-mode:vertical-rl;
+  font-family:var(--hand);
+  font-size:30px;
+  font-weight:700;
+  letter-spacing:.1em;
+  rotate:-6deg;
+  opacity:.9;
+  box-shadow:inset 0 0 0 2px rgba(200,69,59,.15)
+}
 </style>
 </head>
 <body>
@@ -1622,7 +1826,7 @@ main{
   <!-- ========== 導覽（平板/電腦在左邊、手機在下面） ========== -->
 
   <nav class="sidebar" id="sidebar" aria-label="主要選單">
-    <div class="logo">成</div>
+    <button class="logo" id="nav-toggle" aria-label="展開導覽列" aria-expanded="false">成</button>
     <button class="nav active" data-page="home"><i data-icon="home"></i><span>首頁</span></button>
     <button class="nav" data-page="timetable"><i data-icon="calendar"></i><span>課表</span></button>
     <button class="nav" data-page="reviews"><i data-icon="search"></i><span>評價</span></button>
@@ -1649,9 +1853,9 @@ main{
         </div>
       </div>
       <div class="hero">
-        <div class="ring"><div></div></div>
+        <div class="ring"><div class="js-seal"></div></div>
         <div class="grow">
-          <h2 style="font-size:26px" class="js-name">吳所謂</h2>
+          <h2 style="font-size:26px" class="js-name">林時嬌</h2>
           <p style="font-size:14px"><span class="js-dept">工業設計學系</span> · 大一 · 光復校區</p>
           <div class="stats">
             <button class="stat" data-go="timetable"><b id="stat-classes">0</b><span class="sub">堂課</span></button>
@@ -1662,22 +1866,22 @@ main{
       </div>
       <h3 style="font-size:18px">校園服務</h3>
       <div class="tiles" id="tiles"></div>
-      <div class="row stack-md">
-        <div class="card"><div class="card-head"><h3 id="today-title">今日課程</h3><button class="muted" data-go="timetable">查看課表 ›</button></div><div id="today-classes" style="display:flex;flex-direction:column;gap:10px"></div></div>
-        <div class="card" id="todo-card"><div class="card-head"><h3>待辦事項</h3><span id="todo-count"></span></div><div id="todos" style="display:flex;flex-direction:column;gap:12px"></div>
+      <div class="row stack-md fill home-row">
+        <div class="card"><div class="card-head"><h3 id="today-title">今日課程</h3><button class="muted" data-go="timetable">查看課表 ›</button></div><div id="today-classes" class="scroll-y" style="display:flex;flex-direction:column;gap:10px"></div></div>
+        <div class="card" id="todo-card"><div class="card-head"><h3>待辦事項</h3><span id="todo-count"></span></div><div id="todos" class="scroll-y" style="display:flex;flex-direction:column;gap:12px"></div>
           <div class="inline-add"><input id="todo-input" placeholder="新增待辦，按 Enter" aria-label="新增待辦"><button class="chip" id="todo-add">＋</button></div></div>
+        <div class="card" style="gap:4px"><div class="card-head"><h3>公告與講座</h3></div><div id="news" class="scroll-y"></div></div>
       </div>
-      <div class="card" style="gap:4px"><div class="card-head"><h3>公告與講座</h3></div><div id="news"></div></div>
     </section>
 
     <!-- ========== 課表 ========== -->
 
     <section class="page" id="page-timetable">
       <div class="header">
-        <div><h1>課表</h1><p>114 學年度 第 1 學期 · <span class="js-dept">工業設計學系</span> 大一</p></div>
+        <div><h1>課表</h1><p>115 學年度 第 1 學期 · <span class="js-dept">工業設計學系</span> 大一</p></div>
         <div class="actions"><button class="icon-btn primary" id="add-course" aria-label="新增課程"><i data-icon="plus"></i></button></div>
       </div>
-      <div class="tt-wrap"><div class="tt" id="tt"></div></div>
+      <div class="tt-wrap fill"><div class="tt" id="tt"></div></div>
       <p class="sub" id="tt-note"></p>
     </section>
 
@@ -1685,7 +1889,7 @@ main{
 
     <section class="page" id="page-reviews">
       <div class="header"><div><h1>課程評價</h1><p>搜尋課程、老師或系所</p></div></div>
-      <div class="split">
+      <div class="split fill">
         <div class="left">
           <label class="search"><i data-icon="search"></i><input id="rv-search" placeholder="課程名、老師、系所" aria-label="搜尋課程"></label>
           <div class="chips" id="rv-filter"><button class="chip on" data-f="top">評分高</button><button class="chip" data-f="fav">收藏</button><button class="chip" data-f="ge">通識</button><button class="chip" data-f="all">全部</button></div>
@@ -1706,13 +1910,13 @@ main{
         <div class="tabs" id="feed-tabs" role="tablist"><button class="on" data-tab="posts" role="tab">貼文</button><button data-tab="thoughts" role="tab">想法</button></div>
         <div class="chips" id="feed-filter"><button class="chip on" data-f="follow">追蹤中</button><button class="chip" data-f="hot">熱門</button><button class="chip" data-f="dept">同系</button></div>
       </div>
-      <div class="feed-grid" id="tab-posts">
+      <div class="feed-grid fill" id="tab-posts">
         <div class="posts" id="posts"></div>
       </div>
-      <div class="card" id="tab-thoughts" style="display:none;padding:8px 20px;gap:0;max-width:640px">
+      <div class="card fill" id="tab-thoughts" style="display:none;padding:8px 20px;gap:0;max-width:640px">
         <button class="thought" style="align-items:center;width:100%;text-align:left" data-compose="想法">
           <span class="avatar" style="background:var(--p1)"></span>
-          <span class="body"><b style="font-size:14px" class="js-name">吳所謂</b><span class="muted">有什麼新鮮事？</span></span>
+          <span class="body"><b style="font-size:14px" class="js-name">林時嬌</b><span class="muted">有什麼新鮮事？</span></span>
           <span class="btn dark" style="padding:8px 16px;font-size:14px">發布</span>
         </button>
         <div id="thoughts-full"></div>
@@ -1726,7 +1930,7 @@ main{
         <div><h1>地圖</h1><p>成大周邊</p></div>
         <div class="actions"><button class="btn dark" data-go="wheel" id="eat-btn">今天吃什麼？轉一下</button></div>
       </div>
-      <div class="map-layout">
+      <div class="map-layout fill">
         <div class="card map-panel">
           <label class="search"><i data-icon="search"></i><input id="map-search" placeholder="搜尋地點、系館、店家" aria-label="搜尋地點"></label>
           <div class="chips" id="map-filter"><button class="chip on" data-c="美食">美食</button><button class="chip" data-c="系館">系館</button><button class="chip" data-c="宿舍">宿舍</button><button class="chip" data-c="圖書館">圖書館</button></div>
@@ -1744,14 +1948,16 @@ main{
         <div><h1>記帳</h1><p id="money-period"></p></div>
         <div class="actions"><div class="chips" id="money-range"><button class="chip on" data-r="month">月</button><button class="chip" data-r="week">週</button></div><button class="icon-btn primary" id="add-record" aria-label="記一筆"><i data-icon="plus"></i></button></div>
       </div>
+            <div class="row stack-md fill" style="align-items:stretch">
+      <div class="money-left">
       <button class="summary" id="budget-btn" style="text-align:left">
         <div class="card-head" style="align-items:flex-start;flex-wrap:wrap"><div><span style="font-size:14px" id="sum-label">本月支出</span><div class="amt" id="sum-amt">$ 0</div></div><div style="text-align:right"><span style="font-size:14px" id="sum-budget">預算 $ 0</span><div style="font-size:20px;font-weight:700" id="sum-left">剩 $ 0</div></div></div>
         <div class="track"><i id="sum-track"></i></div>
         <span style="font-size:13px" id="sum-note"></span>
       </button>
       <div class="chips" id="money-filter"></div>
-      <div class="row stack-md" style="align-items:flex-start">
-        <div id="records" style="display:flex;flex-direction:column;gap:10px"></div>
+        <div id="records" class="scroll-y" style="display:flex;flex-direction:column;gap:10px;flex:1"></div>
+      </div>
         <div class="side" style="display:flex;flex-direction:column;gap:16px">
           <div class="card"><h3 style="font-size:17px">分類佔比</h3><div id="cats" style="display:flex;flex-direction:column;gap:10px"></div></div>
           <div class="card"><h3 style="font-size:17px">近 7 天</h3><div class="week-bars" id="week"></div></div>
@@ -1780,6 +1986,7 @@ main{
           <div class="card" style="gap:8px"><div class="card-head"><h3>最近結果</h3><button class="sub" id="clear-recent">清除</button></div>
             <div id="recent" style="display:flex;flex-direction:column;gap:8px"></div>
             <div class="list-row"><span class="grow sub" id="exclude-label">排除最近吃過的</span><button class="toggle on" id="exclude-recent" aria-label="排除最近轉到的選項"></button></div>
+                        <p class="sub" id="exclude-hint"></p>
           </div>
         </div>
       </div>
@@ -1792,15 +1999,17 @@ main{
         <div><h1>行事曆</h1><p id="cal-sub"></p></div>
         <div class="actions"><div class="chips" id="cal-view"><button class="chip on" data-v="month">月</button><button class="chip" data-v="week">週</button><button class="chip" data-v="list">列表</button></div><button class="icon-btn primary" id="cal-add" aria-label="新增"><i data-icon="plus"></i></button></div>
       </div>
-      <div class="card" style="padding:16px;gap:10px">
-        <div class="card-head" style="flex-wrap:wrap"><h3 style="font-size:22px" id="cal-title"></h3><div class="chips"><button class="chip" id="cal-prev">‹ 上一個</button><button class="chip" id="cal-today">今天</button><button class="chip" id="cal-next">下一個 ›</button></div></div>
-        <div id="cal-body"></div>
-        <div class="chips" style="gap:14px;font-size:12px;color:var(--muted)" id="cal-legend"></div>
-      </div>
-      <div class="row stack-md">
-        <div class="card"><div class="card-head"><h3 id="day-title"></h3><span id="day-count"></span></div><div id="day-events" style="display:flex;flex-direction:column;gap:10px"></div>
-          <button id="add-on-day" style="padding:12px;border:1.5px dashed var(--muted);border-radius:8px;color:var(--muted);text-align:left">＋　在這天新增提醒</button></div>
-        <div class="card side"><h3 style="font-size:17px">接下來</h3><div id="upcoming" style="display:flex;flex-direction:column;gap:10px"></div></div>
+            <div class="row stack-md fill" style="align-items:stretch">
+        <div class="card" style="padding:16px;gap:10px;min-height:0">
+          <div class="card-head" style="flex-wrap:wrap"><h3 style="font-size:22px" id="cal-title"></h3><div class="chips"><button class="chip" id="cal-prev">‹ 上一個</button><button class="chip" id="cal-today">今天</button><button class="chip" id="cal-next">下一個 ›</button></div></div>
+          <div id="cal-body" class="scroll-y" style="flex:1"></div>
+          <div class="chips" style="gap:14px;font-size:12px;color:var(--muted)" id="cal-legend"></div>
+        </div>
+        <div class="side" style="width:300px;display:flex;flex-direction:column;gap:14px;min-height:0">
+          <div class="card" style="flex:1;min-height:0"><div class="card-head"><h3 id="day-title"></h3><span id="day-count"></span></div><div id="day-events" class="scroll-y" style="display:flex;flex-direction:column;gap:10px;flex:1"></div>
+            <button id="add-on-day" style="padding:12px;border:1.5px dashed var(--muted);border-radius:8px;color:var(--muted);text-align:left">＋　在這天新增事件</button></div>
+          <div class="card" style="max-height:42%;min-height:0"><h3 style="font-size:17px">接下來</h3><div id="upcoming" class="scroll-y" style="display:flex;flex-direction:column;gap:10px"></div></div>
+        </div>
       </div>
     </section>
 
@@ -1812,15 +2021,15 @@ main{
         <div class="actions"><button class="icon-btn primary" id="rem-add" aria-label="新增提醒"><i data-icon="plus"></i></button></div>
       </div>
       <div class="chips" id="rem-filter"><button class="chip on" data-cat="">全部</button><button class="chip" data-cat="課程">課程</button><button class="chip" data-cat="作業">作業</button><button class="chip" data-cat="繳費">繳費</button><button class="chip" data-cat="生活">生活</button></div>
-      <div class="row stack-md" style="align-items:flex-start">
-        <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="row stack-md fill" style="align-items:stretch">
+        <div class="scroll-y" style="display:flex;flex-direction:column;gap:12px;padding-right:4px">
           <div class="card-head"><b class="muted" style="font-size:15px" id="rem-today-title">今天</b><span id="rem-today-count"></span></div>
           <div id="today-reminders" style="display:flex;flex-direction:column;gap:10px"></div>
           <div class="card-head" style="padding-top:8px"><b class="muted" style="font-size:15px">之後</b><span id="rem-later-count"></span></div>
           <div id="later-reminders" style="display:flex;flex-direction:column;gap:10px"></div>
           <div id="past-wrap" style="display:none;flex-direction:column;gap:10px"><b class="muted" style="font-size:15px;padding-top:8px">已經過了</b><div id="past-reminders" style="display:flex;flex-direction:column;gap:10px"></div></div>
         </div>
-        <div class="side" style="display:flex;flex-direction:column;gap:16px">
+        <div class="side scroll-y" style="display:flex;flex-direction:column;gap:16px">
           <div class="card"><h3 style="font-size:17px">提醒方式</h3>
             <div class="list-row"><span class="grow">推播通知</span><button class="toggle" id="opt-push" aria-label="推播通知"></button></div>
             <div class="list-row"><span class="grow">鬧鐘響鈴</span><button class="toggle" id="opt-alarm" aria-label="鬧鐘響鈴"></button></div>
@@ -1839,14 +2048,15 @@ main{
     <!-- ========== 設定 ========== -->
 
     <section class="page" id="page-settings">
-      <div class="header"><div><h1>設定</h1></div></div>
+            <div class="header"><div><h1>設定</h1></div><div class="actions"><button class="btn" id="logout-btn">登出</button></div></div>
+      <div class="set-grid">
       <div class="id-row">
         <div class="idcard" aria-label="學生證">
           <a class="idcard-link" href="https://docusky.org.tw/DocuSky/docuTools/DocuGIS2/index.html?f=114cdf18-2b6f-4fa0-b72f-6c74ac04c748" target="_blank" rel="noopener" aria-label="打開 DocuGIS 頁面"></a>          
           <div class="band"><div class="seal">成</div><div class="grow"><b>國立成功大學</b><small>NATIONAL CHENG KUNG UNIVERSITY</small></div><b>學生證</b></div>
           <div class="photo"></div>
           <dl>
-            <dt>姓名</dt><dd style="font-weight:700" class="js-name">吳所謂</dd>
+            <dt>姓名</dt><dd style="font-weight:700" class="js-name">林時嬌</dd>
             <dt>學號</dt><dd class="js-sid">F64125021</dd>
             <dt>系所</dt><dd class="js-dept">工業設計學系</dd>
             <dt>年級</dt><dd>學士班 一年級</dd>
@@ -1880,7 +2090,7 @@ main{
             <button class="item" id="reset-btn">清除 App 資料<span class="muted">回到預設 ›</span></button></div></div>
         </div>
       </div>
-      <button class="btn" id="logout-btn">登出</button>
+      </div>
     </section>
   </main>
 </div>
@@ -1900,6 +2110,19 @@ main{
 </div>
 
 <!-- ========== 彈窗 ========== -->
+
+<div class="overlay" id="modal-event"><div class="modal" role="dialog" aria-labelledby="e-heading">
+  <div class="card-head"><h2 style="font-size:22px" id="e-heading">新增事件</h2><button class="muted" data-close aria-label="關閉">✕</button></div>
+  <div class="field"><label for="e-title">事件名稱</label><input id="e-title" placeholder="例如：系上聚餐" maxlength="30"></div>
+  <div class="row" style="gap:12px">
+    <div class="field"><label for="e-date">日期</label><input id="e-date" type="date"></div>
+    <div class="field"><label for="e-time">時間（留空＝全天）</label><input id="e-time" type="time"></div>
+  </div>
+  <div class="field"><label for="e-note">地點或備註（選填）</label><input id="e-note" placeholder="例如：工設系館 2F" maxlength="40"></div>
+  <div class="field"><label>分類</label><div class="chips one" id="e-cat"><button class="chip" data-val="學校">學校</button><button class="chip on" data-val="個人">個人</button><button class="chip" data-val="課程">課程</button><button class="chip" data-val="繳費">繳費</button></div></div>
+  <p class="error" id="e-error" aria-live="polite"></p>
+  <div class="row" style="gap:10px"><button class="btn danger" id="e-delete" style="display:none">刪除</button><button class="btn" data-close>取消</button><button class="btn dark" id="e-save" data-submit>儲存</button></div>
+</div></div>
 <div class="overlay" id="modal-reminder"><div class="modal" role="dialog" aria-labelledby="r-heading">
   <div class="card-head"><h2 style="font-size:22px" id="r-heading">新增提醒</h2><button class="muted" data-close aria-label="關閉">✕</button></div>
   <div class="field"><label for="r-title">標題</label><input id="r-title" placeholder="例如：交微積分習題" maxlength="30"></div>
@@ -1927,7 +2150,9 @@ main{
     <div class="field"><label for="c-len">連續幾節</label><select id="c-len"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
   </div>
   <div class="field"><label>顏色</label><div class="chips one" id="c-color"><button class="chip on" data-val="">橘色</button><button class="chip" data-val="teal">藍綠</button></div></div>
-  <div class="field"><label for="c-note">課程筆記</label><textarea id="c-note" placeholder="例如：期末報告 1/9 交、要帶水彩（Shift+Enter 換行）"></textarea></div>
+  <div class="field"><label for="c-note">課程筆記</label><textarea id="c-note" placeholder="例如：期末報告 1/9 交、要帶水彩（Shift+Enter 換行）"></textarea>
+    <div class="chips" style="margin-top:8px"><button class="chip" id="c-to-rem">＋ 用筆記建立提醒</button><button class="chip" id="c-to-ev">＋ 用筆記加到行事曆</button></div>
+    <p class="sub" style="margin-top:4px">筆記裡寫了日期（例如 1/9）會自動帶進去</p></div>
   <p class="error" id="c-error" aria-live="polite"></p>
   <div class="row" style="gap:10px"><button class="btn danger" id="c-delete">刪除課程</button><button class="btn" data-close>取消</button><button class="btn dark" id="c-save" data-submit>儲存</button></div>
 </div></div>
@@ -1960,7 +2185,7 @@ main{
 <div class="overlay" id="modal-compose"><div class="modal" role="dialog" aria-labelledby="p-heading">
   <div class="card-head"><button class="muted" style="font-size:15px" data-close>取消</button><h2 style="font-size:18px" id="p-heading">新動態</h2><button class="btn red" style="padding:8px 16px;font-size:14px" id="p-publish" data-submit>發布</button></div>
   <div class="tabs" id="p-type"><button data-val="貼文">貼文</button><button class="on" data-val="想法">想法</button></div>
-  <div style="display:flex;gap:12px"><span class="avatar" style="background:var(--p1)"></span><div class="grow"><b style="font-size:15px" class="js-name">吳所謂</b><textarea id="p-text" rows="5" maxlength="300" placeholder="分享一下今天的想法……" style="width:100%;border:none;background:none;font-size:16px;resize:none;outline:none;margin-top:4px"></textarea></div></div>
+  <div style="display:flex;gap:12px"><span class="avatar" style="background:var(--p1)"></span><div class="grow"><b style="font-size:15px" class="js-name">林時嬌</b><textarea id="p-text" rows="5" maxlength="300" placeholder="分享一下今天的想法……" style="width:100%;border:none;background:none;font-size:16px;resize:none;outline:none;margin-top:4px"></textarea></div></div>
   <p class="error" id="p-error" aria-live="polite"></p>
   <p class="sub">貼文會用你的文字當成圖卡；公開給：全校</p>
 </div></div>
@@ -2046,8 +2271,8 @@ function paintIcons(root=document){root.querySelectorAll('i[data-icon]').forEach
    個人資料、登入、外觀
    ========================================================= */
 
-const PROFILE={name:'吳所謂',dept:'工業設計學系',sid:'F64125021'};
-function paintProfile(){$$('.js-name').forEach(e=>e.textContent=PROFILE.name);$$('.js-dept').forEach(e=>e.textContent=PROFILE.dept);$$('.js-sid').forEach(e=>e.textContent=PROFILE.sid);}
+const PROFILE={name:'林時嬌',dept:'工業設計學系',sid:'F64125021'};
+function paintProfile(){$$('.js-name').forEach(e=>e.textContent=PROFILE.name);$$('.js-dept').forEach(e=>e.textContent=PROFILE.dept);$$('.js-sid').forEach(e=>e.textContent=PROFILE.sid);$$('.js-seal').forEach(e=>e.textContent=PROFILE.name.slice(-2));}
 const SET=load('ncku-settings',{loggedIn:true,dark:false,font:'std',classrem:true,hw:true,news:false,reply:true,links:{portal:true,moodle:true,mis:false}});
 const saveSet=()=>save('ncku-settings',SET);
 function applyLook(){document.documentElement.dataset.theme=SET.dark?'dark':'light';document.documentElement.dataset.font=SET.font;$('meta[name=theme-color]').content=SET.dark?'#1C1915':'#F2EBDD';
@@ -2100,8 +2325,8 @@ function drawTimetable(){const td=todayIdx();let h='<div class="dayh"></div>';['
   $('#tt').innerHTML=h;
   const list=td>=0?coursesOn(td):[];const nowC=list.find(c=>courseState(c)==='now'),next=list.find(c=>courseState(c)==='later');
   $('#tt-note').textContent=(td<0?'今天是週末，沒有課。':nowC?`正在上：${nowC.name}（${nowC.room}）`:next?`下一堂：${courseTime(next)[0]} ${next.name} · ${next.room}`:'今天的課都上完了。')+'　｜　點課程可查看、編輯教室、老師與課程筆記；點空白格可以新增課程';}
-function drawToday(){const td=todayIdx(),now=new Date();$('#home-date').textContent=`${now.getMonth()+1} 月 ${now.getDate()} 日 星期${WD[now.getDay()]} · 今天也要加油喔`;
-  const h=now.getHours();$('#greet').textContent=(h<5?'夜深了':h<11?'早安':h<14?'午安':h<18?'午安':'晚安')+'，同學';
+function drawToday(){const td=todayIdx(),now=new Date();$('#home-date').textContent=`${now.getMonth()+1} 月 ${now.getDate()} 日 星期${WD[now.getDay()]} `;
+  const h=now.getHours();$('#greet').textContent=(h<5?'夜深了':h<11?'早安':h<14?'午安':h<18?'午安':'晚安')+'，'+PROFILE.name.slice(-2);
   const list=td>=0?coursesOn(td):[];$('#stat-classes').textContent=list.length;$('#today-title').textContent=`今日課程 · ${list.length} 堂`;
   if(!list.length){const nd=[1,2,3,4,5].map(k=>(now.getDay()+k)%7).find(d=>d>=1&&d<=5);const nxt=coursesOn(nd-1)[0];
     $('#today-classes').innerHTML=`<p class="empty">今天沒有課 🎉</p>${nxt?`<p class="sub">下一個上課日是週${WD[nd]}，第一堂 ${courseTime(nxt)[0]} ${esc(nxt.name)}</p>`:''}`;return;}
@@ -2118,6 +2343,15 @@ $('#c-save').onclick=()=>{const name=$('#c-name').value.trim();if(!name){$('#c-e
   if(editingCourse)Object.assign(COURSES.find(c=>c.id===editingCourse),data);else COURSES.push(Object.assign({id:Date.now()},data));
   saveCourses();drawTimetable();drawToday();closeModals();toast(editingCourse?'課程已更新':'已新增課程');};
 $('#c-delete').onclick=()=>{const c=COURSES.find(x=>x.id===editingCourse);if(!c)return;askConfirm(`刪除「${c.name}」這堂課？`,()=>{COURSES=COURSES.filter(x=>x.id!==c.id);saveCourses();drawTimetable();drawToday();closeModals();toast('已刪除課程');});};
+// 從筆記找日期，例如「期末報告 1/9 交」→ 1 月 9 日（已經過太久就算明年）
+function noteDate(note){const m=note.match(/(\d{1,2})\s*\/\s*(\d{1,2})/);if(!m)return null;const mo=+m[1],d=+m[2];if(mo<1||mo>12||d<1||d>31)return null;const now=new Date();let dt=new Date(now.getFullYear(),mo-1,d);if(dt<new Date(now.getFullYear(),now.getMonth(),now.getDate()-30))dt=new Date(now.getFullYear()+1,mo-1,d);return isoOf(dt);}
+function fromCourseNote(kind){const note=$('#c-note').value.trim();if(!note){$('#c-error').textContent='先在課程筆記寫點內容';$('#c-note').focus();return;}
+  const name=$('#c-name').value.trim(),room=$('#c-room').value.trim(),start=PERIODS[+$('#c-start').value][1],first=note.split('\n')[0].slice(0,24),date=noteDate(note);
+  $('#c-save').click();if($('#modal-course').classList.contains('open'))return; // 先把課程存好；存不了就停
+  if(kind==='rem')openReminder({title:(name+' '+first).slice(0,30),date:date||todayISO(),time:'21:00',cat:/交|報告|作業|習題|考/.test(note)?'作業':'課程',note:room});
+  else openEvent({title:(name+' · '+first).slice(0,30),date:date||todayISO(),time:date?'':start,cat:'課程',note:room});
+  toast(date?'從筆記找到日期 '+md(date)+'，確認後按儲存':'筆記裡沒有日期，先放今天，可以自己改');}
+$('#c-to-rem').onclick=()=>fromCourseNote('rem');$('#c-to-ev').onclick=()=>fromCourseNote('ev');
 $('#add-course').onclick=()=>openCourse(null,{});
 $('#tt').addEventListener('click',e=>{const c=e.target.closest('[data-course]');if(c){openCourse(+c.dataset.course);return;}const cell=e.target.closest('[data-empty]');if(cell){const [d,r]=cell.dataset.empty.split(',').map(Number);openCourse(null,{day:d,start:r,len:1});}});
 $('#today-classes').addEventListener('click',e=>{const c=e.target.closest('[data-course]');if(c)openCourse(+c.dataset.course);});
@@ -2204,7 +2438,7 @@ $('#w-save').onclick=()=>{const t=$('#w-text').value.trim();if(!newStars){$('#w-
    動態（貼文 + 想法）
    ========================================================= */
 
-const STORIES=[['你的限動',0,'var(--p1)','按 ＋ 發一則新動態吧'],['小安',1,'var(--p2)','成功湖的貓今天又出現了 🐱'],['阿凱',1,'var(--p3)','圖書館三樓位子還很多'],['Yuki',1,'var(--p1)','期末模型完成！'],['工設 114',1,'var(--p2)','下週三繪畫課記得帶水彩'],['系學會',2,'var(--p3)','讀書會每晚 7 點'],['鳳凰花社',2,'var(--p1)','社課暫停一次']];
+const STORIES=[['你的限動',0,'var(--p1)','按 ＋ 發一則新動態吧'],['小安',1,'var(--p2)','光復校區的小橘貓今天又出現了 🐱'],['阿凱',1,'var(--p3)','圖書館三樓位子還很多'],['Yuki',1,'var(--p1)','期末模型完成！'],['工設 114',1,'var(--p2)','下週三繪畫課記得帶水彩'],['系學會',2,'var(--p3)','讀書會每晚 7 點'],['鳳凰花社',2,'var(--p1)','社課暫停一次']];
 const DEFAULT_FEED={posts:[
   {id:'p1',who:'yuki.design',dept:true,meta:'工業設計學系 · 2 小時前',likes:128,liked:true,saved:false,text:'期末模型終於做完了，熬了三個晚上。#基本設計 #工設',img:1,comments:[['小安','好厲害！'],['阿凱','求教學']]},
   {id:'p2',who:'ncku_id_sa',dept:true,meta:'工設系學會 · 5 小時前',likes:86,liked:false,saved:false,text:'期末週讀書會開跑！每晚 7 點工設系館 2F，零食我們準備。',img:2,comments:[['Yuki','會去！']]},
@@ -2332,18 +2566,21 @@ $('#b-save').onclick=()=>{const v=Math.round(+$('#b-amt').value);if(!v||v<=0){$(
 /* =========================================================
    轉盤
    ========================================================= */
-const WHEEL_DEFAULTS={food:{desc:'轉盤幫你做決定',options:['牛肉湯','咖哩飯','拉麵','便當','滷味','麥當勞'],recent:[]},custom:{title:'',desc:'自己決定轉盤主題和選項',options:['念書','去健身','追劇','早點睡'],recent:[]}};
+const WHEEL_DEFAULTS={food:{desc:'轉盤幫你做決定',options:['牛肉湯','咖哩飯','拉麵','便當','滷味','麥當勞','711'],recent:[]},custom:{title:'',desc:'自己決定轉盤主題和選項',options:['念書','去健身','追劇','早點睡'],recent:[]}};
 const W=load('ncku-wheel-v1',()=>({mode:'food',exclude:true,food:JSON.parse(JSON.stringify(WHEEL_DEFAULTS.food)),custom:JSON.parse(JSON.stringify(WHEEL_DEFAULTS.custom))}));
 function saveWheel(){save('ncku-wheel-v1',W);}
 const cur=()=>W[W.mode];
 const SLICE=()=>SET.dark?['#E0655B','#4A4130','#5C4237','#3D4636']:['#C8453B','#E8DCC0','#E6C2AE','#C9CDB8'];
 const sliceColor=(k,N)=>{const s=SLICE();return (k===N-1&&N>1&&k%4===0)?s[2]:s[k%4];};
 let wheelRot=0,spinning=false;
-function drawWheel(){const opts=cur().options,R=170,cx=180,cy=180,N=opts.length,ink=SET.dark?'#EDE6D8':'#3E3A34';let s='';
-  opts.forEach((o,k)=>{const a0=k/N*2*Math.PI-Math.PI/2,a1=(k+1)/N*2*Math.PI-Math.PI/2,am=(a0+a1)/2,col=sliceColor(k,N),label=o.length>5?o.slice(0,5)+'…':o;
-    s+=`<path d="M${cx} ${cy} L${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)} A${R} ${R} 0 ${N<=2?1:0} 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} Z" fill="${col}" stroke="${ink}" stroke-width="2.5"/><text x="${cx+R*.62*Math.cos(am)}" y="${cy+R*.62*Math.sin(am)+6}" text-anchor="middle" font-size="16" font-weight="700" fill="${k%4===0&&!(k===N-1&&N>1)?'#fff':ink}" stroke="none" style="font-family:var(--font)">${esc(label)}</text>`;});
+// 最近轉過、這次要跳過的選項（最多 3 個，至少留 1 個能轉）
+function excludedSet(){if(!W.exclude)return[];const o=cur().options,n=Math.min(3,o.length-1),out=[];for(const [name] of cur().recent){if(out.length>=n)break;if(o.includes(name)&&!out.includes(name))out.push(name);}return out;}
+function drawWheel(){const opts=cur().options,R=170,cx=180,cy=180,N=opts.length,ink=SET.dark?'#EDE6D8':'#3E3A34',ex=excludedSet();let s='';
+  opts.forEach((o,k)=>{const a0=k/N*2*Math.PI-Math.PI/2,a1=(k+1)/N*2*Math.PI-Math.PI/2,am=(a0+a1)/2,col=sliceColor(k,N),label=o.length>5?o.slice(0,5)+'…':o,skip=ex.includes(o);
+    s+=`<path d="M${cx} ${cy} L${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)} A${R} ${R} 0 ${N<=2?1:0} 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} Z" fill="${col}" fill-opacity="${skip?.25:1}" stroke="${ink}" stroke-width="2.5"/><text x="${cx+R*.62*Math.cos(am)}" y="${cy+R*.62*Math.sin(am)+6}" text-anchor="middle" font-size="16" font-weight="700" fill="${skip?ink:(k%4===0&&!(k===N-1&&N>1)?'#fff':ink)}" opacity="${skip?.35:1}" text-decoration="${skip?'line-through':'none'}" stroke="none" style="font-family:var(--font)">${esc(label)}</text>`;});
   $('#wheel').innerHTML=s;
-  $('#options').innerHTML=opts.map((o,k)=>`<div class="list-row" style="padding:9px 12px;background:var(--surface-2);border-radius:8px"><span style="width:14px;height:14px;border-radius:4px;background:${sliceColor(k,N)};border:1px solid var(--ink);flex:none"></span><span class="grow">${esc(o)}</span><button class="muted" data-del="${k}" aria-label="刪除 ${esc(o)}">×</button></div>`).join('');$('#opt-count').textContent=N+' 個';}
+  $('#options').innerHTML=opts.map((o,k)=>{const skip=ex.includes(o);return `<div class="list-row" style="padding:9px 12px;background:var(--surface-2);border-radius:8px;${skip?'opacity:.55':''}"><span style="width:14px;height:14px;border-radius:4px;background:${sliceColor(k,N)};border:1px solid var(--ink);flex:none"></span><span class="grow ${skip?'done-text':''}">${esc(o)}</span>${skip?'<span class="tag">這次跳過</span>':''}<button class="muted" data-del="${k}" aria-label="刪除 ${esc(o)}">×</button></div>`;}).join('');$('#opt-count').textContent=N+' 個';
+  const food=W.mode==='food';$('#exclude-hint').textContent=!W.exclude?'關閉中：每個選項都可能轉到':ex.length?'這次會跳過：'+ex.join('、'):(food?'還沒吃過紀錄，轉一次之後就會開始跳過':'還沒有紀錄，轉一次之後就會開始跳過');}
 function drawRecent(){const r=cur().recent;$('#recent').innerHTML=r.length?r.map(([n,t],i)=>`<div class="list-row"><span class="grow" style="${i===0?'font-weight:700':''}">${esc(n)}</span><span class="sub">${esc(t)}</span></div>`).join(''):'<p class="sub">還沒有轉過，按「開始轉動」試試看</p>';}
 function subFor(name){if(W.mode!=='food')return'就這麼決定了！';const p=PLACES.find(x=>x[1]==='美食'&&(x[0].includes(name)||name.includes(x[0].slice(0,2))));return p?p[0]+' · '+p[4]:'就決定是你了';}
 function drawMode(){const food=W.mode==='food';$$('#wheel-modes .chip').forEach(b=>{const on=b.dataset.mode===W.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
@@ -2352,17 +2589,17 @@ function drawMode(){const food=W.mode==='food';$$('#wheel-modes .chip').forEach(
   const last=cur().recent[0];$('#wheel-result').textContent=last?last[0]+'！':'還沒轉';$('#wheel-sub').textContent=last?subFor(last[0]):'按下面的按鈕開始';drawWheel();drawRecent();}
 $('#wheel-modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b||spinning)return;W.mode=b.dataset.mode;saveWheel();drawMode();});
 $('#wheel-title-input').addEventListener('input',e=>{W.custom.title=e.target.value;saveWheel();});
-$('#exclude-recent').addEventListener('click',()=>setTimeout(()=>{W.exclude=$('#exclude-recent').classList.contains('on');saveWheel();},0));
-$('#clear-recent').onclick=()=>{cur().recent=[];saveWheel();drawRecent();};
+$('#exclude-recent').addEventListener('click',()=>setTimeout(()=>{W.exclude=$('#exclude-recent').classList.contains('on');saveWheel();drawWheel();},0));
+$('#clear-recent').onclick=()=>{if(spinning)return;cur().recent=[];saveWheel();drawRecent();drawWheel();};
 $('#options').addEventListener('click',e=>{const k=e.target.dataset.del;if(k==null||spinning)return;if(cur().options.length<=2){toast('至少要留 2 個選項');return;}cur().options.splice(+k,1);saveWheel();drawWheel();});
 function addOption(){const v=$('#new-opt').value.trim();if(!v||spinning)return;if(cur().options.includes(v)){$('#new-opt').value='';return;}if(cur().options.length>=12){toast('最多 12 個選項');return;}cur().options.push(v);$('#new-opt').value='';saveWheel();drawWheel();}
 $('#add-opt').onclick=addOption;$('#new-opt').addEventListener('keydown',e=>{if(e.key==='Enter')addOption();});
 $('#eat-btn').addEventListener('click',()=>{if(spinning)return;W.mode='food';saveWheel();drawMode();});
 $('#spin').onclick=()=>{if(spinning)return;const opts=cur().options,N=opts.length;let pool=opts.map((o,i)=>i);
-  if(W.exclude){const rn=cur().recent.slice(0,3).map(r=>r[0]);const left=pool.filter(i=>!rn.includes(opts[i]));if(left.length)pool=left;}
+  {const ex=excludedSet();const left=pool.filter(i=>!ex.includes(opts[i]));if(left.length)pool=left;}
   const pick=pool[Math.floor(Math.random()*pool.length)];const target=(360-((pick+.5)/N*360))%360;
   wheelRot+=1440+((target-wheelRot%360)+360)%360;$('#wheel').style.transform=`rotate(${wheelRot}deg)`;spinning=true;$('#spin').textContent='轉動中…';
-  setTimeout(()=>{const name=opts[pick];$('#wheel-result').textContent=name+'！';$('#wheel-sub').textContent=subFor(name);cur().recent.unshift([name,'今天 '+nowHM()]);cur().recent=cur().recent.slice(0,5);saveWheel();drawRecent();spinning=false;$('#spin').textContent='再轉一次';},3600);};
+  setTimeout(()=>{const name=opts[pick];$('#wheel-result').textContent=name+'！';$('#wheel-sub').textContent=subFor(name);cur().recent.unshift([name,'今天 '+nowHM()]);cur().recent=cur().recent.slice(0,5);saveWheel();drawRecent();drawWheel();spinning=false;;$('#spin').textContent='再轉一次';},3600);};
 
 /* =========================================================
    提醒（時間到會通知；頁面要開著）
@@ -2434,12 +2671,27 @@ $('#test-reminder').onclick=()=>{askPermission();fire('這是一則測試提醒'
    行事曆（月 / 週 / 列表；學校行事 + 你的提醒）
    ========================================================= */
 // 學校行事曆：[日期, 名稱, 說明, 顏色]
+
+// 你自己新增的行事曆事件（跟提醒分開，存在瀏覽器）
+const EV_CATS={'學校':'var(--red)','個人':'var(--p2)','課程':'var(--p3)','繳費':'var(--p1)'};
+const evColor=c=>EV_CATS[c]||'var(--p2)';
+let EVENTS=load('ncku-events-v1',[]);const saveEvents=()=>save('ncku-events-v1',EVENTS);
+let editingEv=null;
+function openEvent(pre){pre=pre||{};editingEv=pre.id||null;const v=editingEv?EVENTS.find(x=>x.id===editingEv):null;
+  $('#e-heading').textContent=v?'編輯事件':'新增事件';$('#e-title').value=v?v.title:(pre.title||'');$('#e-date').value=v?v.date:(pre.date||todayISO());$('#e-time').value=v?(v.time||''):(pre.time||'');$('#e-note').value=v?(v.note||''):(pre.note||'');
+  setOne('#e-cat',v?v.cat:(pre.cat||'個人'));$('#e-error').textContent='';$('#e-delete').style.display=v?'':'none';openModal('event');setTimeout(()=>$('#e-title').focus(),50);}
+$('#e-save').onclick=()=>{const title=$('#e-title').value.trim(),date=$('#e-date').value;if(!title){$('#e-error').textContent='請輸入事件名稱';$('#e-title').focus();return;}if(!date){$('#e-error').textContent='請選日期';return;}
+  const data={title,date,time:$('#e-time').value,note:$('#e-note').value.trim(),cat:getOne('#e-cat')};
+  if(editingEv)Object.assign(EVENTS.find(x=>x.id===editingEv),data);else EVENTS.push(Object.assign({id:'e'+Date.now()},data));
+  saveEvents();calSel=date;calCursor=date;drawCalendar();closeModals();toast((editingEv?'已更新事件：':'已新增事件：')+md(date)+'　'+title);};
+$('#e-delete').onclick=()=>{const v=EVENTS.find(x=>x.id===editingEv);if(!v)return;askConfirm('刪除事件「'+v.title+'」？',()=>{EVENTS=EVENTS.filter(x=>x.id!==v.id);saveEvents();drawCalendar();closeModals();toast('已刪除事件');});};
 const SCHOOL=[['2026-12-21','微積分 小考','工設系館 · 08:00','var(--p3)'],['2026-12-22','選課第二階段','成功入口 · 09:00–17:00','var(--red)'],['2026-12-22','基本設計 期中評圖','工設系館 · 13:10','var(--p3)'],['2026-12-24','繳交宿舍費截止','校務系統','var(--red)'],['2026-12-25','行憲紀念日','放假一天','var(--p2)'],['2026-12-29','基本設計 期末模型繳交','工設系館','var(--p3)'],['2026-12-31','跨年晚會','光復操場 19:00','var(--p2)'],['2027-01-01','元旦','放假','var(--p2)'],['2027-01-05','期末考週開始','1/5 – 1/9','var(--red)'],['2027-01-09','期末考週結束','','var(--red)'],['2027-01-12','寒假開始','','var(--p2)'],['2027-02-16','下學期開學','','var(--red)']];
 $('#cal-legend').innerHTML=[['學校行事','var(--red)'],['個人 · 生活','var(--p2)'],['課程 · 考試','var(--p3)'],['繳費','var(--p1)']].map(([l,c])=>`<span><i style="display:inline-block;width:14px;height:6px;border-radius:3px;background:${c};vertical-align:middle"></i> ${l}</span>`).join('');
 let calView='month',calSel=todayISO(),calCursor=todayISO();
 function itemsOn(iso){const d=parseISO(iso);const sch=SCHOOL.filter(x=>x[0]===iso).map(x=>({time:'',title:x[1],sub:x[2],color:x[3]}));
   const rem=OPT.sync?REMS.filter(r=>r.repeat==='none'&&occursOn(r,d)).map(r=>({time:r.time,title:r.title,sub:'提醒 · '+[r.note,r.cat].filter(Boolean).join(' · '),color:CAT_COLOR[r.cat],rid:r.id,daily:r.repeat==='daily'})):[];
-  return sch.concat(rem).sort((a,b)=>(a.time||'00').localeCompare(b.time||'00'));}
+  const ev=EVENTS.filter(e=>e.date===iso).map(e=>({time:e.time||'',title:e.title,sub:'事件'+(e.note?' · '+e.note:''),color:evColor(e.cat),eid:e.id}));
+  return sch.concat(ev,rem).sort((a,b)=>(a.time||'00').localeCompare(b.time||'00'));}
 function drawCalendar(){if(!$('#cal-body'))return;const sel=parseISO(calSel),cur=parseISO(calCursor),t=todayISO();
   if(calView==='month'){const y=cur.getFullYear(),m=cur.getMonth();$('#cal-title').textContent=`${y} 年 ${m+1} 月`;const first=new Date(y,m,1),startPad=first.getDay(),days=new Date(y,m+1,0).getDate();
     let h=WD.map((d,i)=>`<div class="wd ${i===0||i===6?'we':''}">${d}</div>`).join('');
@@ -2451,24 +2703,28 @@ function drawCalendar(){if(!$('#cal-body'))return;const sel=parseISO(calSel),cur
     $('#cal-body').innerHTML=`<div class="weekview">${days.map(iso=>{const d=parseISO(iso);return `<button class="col ${iso===t?'today':''}" data-iso="${iso}" style="text-align:left;${iso===calSel?'border:1.5px solid var(--ink)':''}"><b style="font-size:13px">週${WD[d.getDay()]} ${md(iso)}</b>${itemsOn(iso).map(x=>`<span class="item" style="border-left-color:${x.color}">${x.time?x.time+' ':''}${esc(x.title)}</span>`).join('')||'<span class="sub">—</span>'}</button>`;}).join('')}</div>`;}
   else{const days=[...Array(45)].map((_,i)=>addDays(calCursor,i));$('#cal-title').textContent=`${md(days[0])} 起 45 天`;
     const rows=days.map(iso=>[iso,itemsOn(iso).filter(x=>!x.daily)]).filter(x=>x[1].length);
-    $('#cal-body').innerHTML=rows.length?rows.map(([iso,its])=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b class="muted" style="font-size:13px">${md(iso)} 週${WD[parseISO(iso).getDay()]}</b>${its.map(x=>`<button class="event" style="margin-top:6px" ${x.rid?`data-rid="${x.rid}"`:''}><span class="vbar" style="background:${x.color};min-height:28px"></span><span class="grow"><b>${x.time?x.time+' ':''}${esc(x.title)}</b><span class="sub" style="display:block">${esc(x.sub)}</span></span></button>`).join('')}</div>`).join(''):'<p class="empty">這段時間沒有行程</p>';}
+    $('#cal-body').innerHTML=rows.length?rows.map(([iso,its])=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b class="muted" style="font-size:13px">${md(iso)} 週${WD[parseISO(iso).getDay()]}</b>${its.map(x=>`<button class="event" style="margin-top:6px" ${x.rid?`data-rid="${x.rid}"`:''}${x.eid?` data-eid="${x.eid}"`:''}><span class="vbar" style="background:${x.color};min-height:28px"></span><span class="grow"><b>${x.time?x.time+' ':''}${esc(x.title)}</b><span class="sub" style="display:block">${esc(x.sub)}</span></span></button>`).join('')}</div>`).join(''):'<p class="empty">這段時間沒有行程</p>';}
   $('#cal-sub').textContent=`今天 ${md(t)} 星期${WD[new Date().getDay()]}`;
   const its=itemsOn(calSel);$('#day-title').textContent=`${sel.getMonth()+1} 月 ${sel.getDate()} 日　星期${WD[sel.getDay()]}`;$('#day-count').textContent=its.length+' 件';
-  $('#day-events').innerHTML=its.length?its.map(x=>`<button class="event" ${x.rid?`data-rid="${x.rid}"`:''}><div style="width:50px"><b style="font-size:16px">${x.time||'全天'}</b></div><span class="vbar" style="background:${x.color}"></span><div class="grow"><b style="font-size:15px">${x.rid?'🔔 ':''}${esc(x.title)}</b><div class="sub">${esc(x.sub)}</div></div></button>`).join(''):'<p class="empty">這天沒有行程</p>';
+  $('#day-events').innerHTML=its.length?its.map(x=>`<button class="event" ${x.rid?`data-rid="${x.rid}"`:''}${x.eid?` data-eid="${x.eid}"`:''}><div style="width:50px"><b style="font-size:16px">${x.time||'全天'}</b></div><span class="vbar" style="background:${x.color}"></span><div class="grow"><b style="font-size:15px">${x.rid?'🔔 ':''}${esc(x.title)}</b><div class="sub">${esc(x.sub)}</div></div></button>`).join(''):'<p class="empty">這天沒有行程</p>';
   const up=[];for(let i=0;i<60&&up.length<6;i++){const iso=addDays(t,i);itemsOn(iso).filter(x=>!x.daily&&!(i===0&&x.time&&x.time<=nowHM())).forEach(x=>up.length<6&&up.push([iso,x]));}
   $('#upcoming').innerHTML=up.length?up.map(([iso,x])=>`<button class="list-row" data-iso="${iso}" style="text-align:left"><span class="datebox" style="background:${x.color};color:${onDark(x.color)?'var(--on-red)':'var(--ink)'}">${md(iso)}<small>週${WD[parseISO(iso).getDay()]}</small></span><span class="grow" style="font-size:14px">${esc(x.title)}</span></button>`).join(''):'<p class="empty">最近沒有行程</p>';}
 function shiftCal(n){const c=parseISO(calCursor);if(calView==='month')c.setMonth(c.getMonth()+n,1);else if(calView==='week')c.setDate(c.getDate()+7*n);else c.setDate(c.getDate()+45*n);calCursor=isoOf(c);drawCalendar();}
 $('#cal-prev').onclick=()=>shiftCal(-1);$('#cal-next').onclick=()=>shiftCal(1);$('#cal-today').onclick=()=>{calCursor=calSel=todayISO();drawCalendar();};
 $('#cal-view').addEventListener('click',e=>{const c=e.target.closest('[data-v]');if(!c)return;calView=c.dataset.v;$$('#cal-view .chip').forEach(x=>x.classList.toggle('on',x===c));calCursor=calSel;drawCalendar();});
-$('#page-calendar').addEventListener('click',e=>{if(e.target.closest('[data-rid]'))return;const b=e.target.closest('[data-iso]');if(!b)return;calSel=b.dataset.iso;if(b.closest('#upcoming')){calCursor=calSel;}drawCalendar();});
-$('#add-on-day').onclick=()=>openReminder({date:calSel});$('#cal-add').onclick=()=>openReminder({date:calSel});
+$('#page-calendar').addEventListener('click',e=>{const ev=e.target.closest('[data-eid]');if(ev){openEvent({id:ev.dataset.eid});return;}if(e.target.closest('[data-rid]'))return;const b=e.target.closest('[data-iso]');if(!b)return;calSel=b.dataset.iso;if(b.closest('#upcoming')){calCursor=calSel;}drawCalendar();});
+$('#add-on-day').onclick=()=>openEvent({date:calSel});$('#cal-add').onclick=()=>openEvent({date:calSel});
 
 /* =========================================================
    切換頁面、彈窗、共用互動
    ========================================================= */
 function go(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));window.scrollTo(0,0);
   try{history.replaceState(null,'','#'+page);}catch(e){}if(page==='timetable')drawTimetable();if(page==='home')drawToday();if(page==='reminders')drawReminders();}
-$$('.nav').forEach(n=>n.onclick=()=>go(n.dataset.page));
+$$('.nav').forEach(n=>{n.onclick=()=>go(n.dataset.page);n.title=n.textContent.trim();});
+// 按「成」展開／收合導覽列（會記住）
+function setNav(open){$('#app').classList.toggle('nav-open',open);const b=$('#nav-toggle');b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'收合導覽列':'展開導覽列');save('ncku-nav-open',open);}
+$('#nav-toggle').onclick=()=>setNav(!$('#app').classList.contains('nav-open'));
+setNav(load('ncku-nav-open',false));
 document.addEventListener('click',e=>{
   if(e.target.id==='cf-yes'){const f=cfYes;closeConfirm();if(f)f();return;}
   if(e.target.id==='cf-no'||e.target.id==='modal-confirm'){closeConfirm();return;}
